@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D&D Filtro de Magias e Habilidades</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .filters-section {
+            padding: 30px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .attributes-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .attribute-input {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .attribute-input label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .attribute-input input, .attribute-input select {
+            width: 80px;
+            padding: 8px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .attribute-input input:focus, .attribute-input select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .filter-group {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .filter-group h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 8px;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .checkbox-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            margin-right: 8px;
+            transform: scale(1.2);
+        }
+
+        .dropdown-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            background: white;
+            transition: border-color 0.3s;
+        }
+
+        .dropdown-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .range-group {
+            margin-top: 15px;
+        }
+
+        .range-slider {
+            width: 100%;
+            margin: 15px 0;
+        }
+
+        .range-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .results-section {
+            padding: 30px;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .results-count {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+
+        .clear-filters {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .clear-filters:hover {
+            background: #c0392b;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .result-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .card-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .card-detail {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .card-detail strong {
+            color: #34495e;
+        }
+
+        .card-description {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            font-size: 14px;
+            line-height: 1.4;
+            color: #555;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin: 2px;
+        }
+
+        .prepared-tag {
+            background: #27ae60;
+        }
+
+        .concentration-tag {
+            background: #e74c3c;
+        }
+
+        .ritual-tag {
+            background: #f39c12;
+        }
+
+        @media (max-width: 768px) {
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .attributes-section {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎲 D&D Filtro de Magias e Habilidades</h1>
+            <p>Sistema avançado de filtragem para suas aventuras</p>
+        </div>
+
+        <div class="filters-section">
+            <!-- Seção de Atributos -->
+            <div class="attributes-section">
+                <div class="attribute-input">
+                    <label for="str">STR</label>
+                    <input type="number" id="str" value="2" min="0" max="30">
+                </div>
+                <div class="attribute-input">
+                    <label for="dex">DEX</label>
+                    <input type="number" id="dex" value="2" min="0" max="30">
+                </div>
+                <div class="attribute-input">
+                    <label for="con">CON</label>
+                    <input type="number" id="con" value="2" min="0" max="30">
+                </div>
+                <div class="attribute-input">
+                    <label for="int">INT</label>
+                    <input type="number" id="int" value="2" min="0" max="30">
+                </div>
+                <div class="attribute-input">
+                    <label for="wis">WIS</label>
+                    <input type="number" id="wis" value="2" min="0" max="30">
+                </div>
+                <div class="attribute-input">
+                    <label for="cha">CHA</label>
+                    <input type="number" id="cha" value="2" min="0" max="30">
+                </div>
+                <div class="attribute-input">
+                    <label for="bp">BP</label>
+                    <input type="number" id="bp" value="2" min="0" max="10">
+                </div>
+                <div class="attribute-input">
+                    <label for="spellcasting">Spellcasting</label>
+                    <select id="spellcasting">
+                        <option value="STR">STR</option>
+                        <option value="DEX">DEX</option>
+                        <option value="CON">CON</option>
+                        <option value="INT">INT</option>
+                        <option value="WIS" selected>WIS</option>
+                        <option value="CHA">CHA</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Filtros -->
+            <div class="filters-grid">
+                <!-- Filtros Principais -->
+                <div class="filter-group">
+                    <h3>Filtros Principais</h3>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="filter-combate">
+                            <label for="filter-combate">Combate</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="filter-acao-bonus">
+                            <label for="filter-acao-bonus">Ação Bônus</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="filter-sem-concentracao">
+                            <label for="filter-sem-concentracao">Sem Concentração</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="filter-ritual">
+                            <label for="filter-ritual">Ritual</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="filter-prepared">
+                            <label for="filter-prepared">Prepared</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categorias -->
+                <div class="filter-group">
+                    <h3>Categorias</h3>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="cat-dano">
+                            <label for="cat-dano">Dano</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="cat-cura">
+                            <label for="cat-cura">Cura</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="cat-aumentar-hp">
+                            <label for="cat-aumentar-hp">Aumentar HP</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="cat-debuff">
+                            <label for="cat-debuff">Debuff</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="cat-buff">
+                            <label for="cat-buff">Buff</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="cat-defesa">
+                            <label for="cat-defesa">Defesa</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="cat-controle">
+                            <label for="cat-controle">Controle</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="cat-remocao">
+                            <label for="cat-remocao">Remoção</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="cat-utilidade">
+                            <label for="cat-utilidade">Utilidade</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="cat-suporte">
+                            <label for="cat-suporte">Suporte</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="cat-deteccao">
+                            <label for="cat-deteccao">Detecção</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tipo de Dano -->
+                <div class="filter-group">
+                    <h3>Tipo de Dano</h3>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dmg-acido">
+                            <label for="dmg-acido">Ácido</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dmg-contundente">
+                            <label for="dmg-contundente">Contundente</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dmg-cortante">
+                            <label for="dmg-cortante">Cortante</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dmg-eletrico">
+                            <label for="dmg-eletrico">Elétrico</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dmg-forca">
+                            <label for="dmg-forca">Força</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dmg-gelido">
+                            <label for="dmg-gelido">Gélido</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dmg-fogo">
+                            <label for="dmg-fogo">Fogo</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dmg-necrotico">
+                            <label for="dmg-necrotico">Necrótico</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dmg-perfurante">
+                            <label for="dmg-perfurante">Perfurante</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dmg-psiquico">
+                            <label for="dmg-psiquico">Psíquico</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dmg-radiante">
+                            <label for="dmg-radiante">Radiante</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dmg-trovejante">
+                            <label for="dmg-trovejante">Trovejante</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dmg-venenoso">
+                            <label for="dmg-venenoso">Venenoso</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dropdowns -->
+                <div class="filter-group">
+                    <h3>Save</h3>
+                    <div class="dropdown-group">
+                        <select id="filter-save">
+                            <option value="">Todos</option>
+                            <option value="STR">STR</option>
+                            <option value="DEX">DEX</option>
+                            <option value="CON">CON</option>
+                            <option value="INT">INT</option>
+                            <option value="WIS">WIS</option>
+                            <option value="CHA">CHA</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h3>Círculo</h3>
+                    <div class="dropdown-group">
+                        <select id="filter-circulo">
+                            <option value="">Todos</option>
+                            <option value="—">Truque</option>
+                            <option value="1º">1º</option>
+                            <option value="2º">2º</option>
+                            <option value="3º">3º</option>
+                            <option value="4º">4º</option>
+                            <option value="5º">5º</option>
+                            <option value="6º">6º</option>
+                            <option value="7º">7º</option>
+                            <option value="8º">8º</option>
+                            <option value="9º">9º</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Range de Alcance -->
+                <div class="filter-group">
+                    <h3>Alcance</h3>
+                    <div class="range-group">
+                        <input type="range" id="range-alcance" class="range-slider" min="0" max="10" value="10">
+                        <div class="range-labels">
+                            <span>Pessoal</span>
+                            <span>Toque</span>
+                            <span>3m</span>
+                            <span>4.5m</span>
+                            <span>9m</span>
+                            <span>18m</span>
+                            <span>36m</span>
+                            <span>300m</span>
+                            <span>—</span>
+                        </div>
+                        <div id="range-value" style="text-align: center; margin-top: 10px; font-weight: bold;">Todos</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-section">
+            <div class="results-header">
+                <div class="results-count" id="results-count">Carregando...</div>
+                <button class="clear-filters" onclick="clearAllFilters()">Limpar Filtros</button>
+            </div>
+            <div class="results-grid" id="results-container">
+                <!-- Resultados serão inseridos aqui -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados serão carregados aqui
+        let ddData = [];
+        let filteredData = [];
+        
+        // Mapeamento de alcances para o slider
+        const rangeValues = ['Pessoal', 'Toque', '3m', '4.5m', '9m', '18m', '36m', '300m', '—'];
+        
+        // Carregar dados JSON
+        async function loadData() {
+            try {
+                const response = await fetch('./D&D_Filtering_Moves.json');
+                ddData = await response.json();
+                filteredData = [...ddData];
+                updateResults();
+                setupEventListeners();
+            } catch (error) {
+                console.error('Erro ao carregar dados:', error);
+                document.getElementById('results-count').textContent = 'Erro ao carregar dados. Certifique-se de que está executando via servidor HTTP.';
+            }
+        }
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            // Filtros principais
+            document.getElementById('filter-combate').addEventListener('change', applyFilters);
+            document.getElementById('filter-acao-bonus').addEventListener('change', applyFilters);
+            document.getElementById('filter-sem-concentracao').addEventListener('change', applyFilters);
+            document.getElementById('filter-ritual').addEventListener('change', applyFilters);
+            document.getElementById('filter-prepared').addEventListener('change', applyFilters);
+
+            // Categorias
+            const categoryFilters = ['dano', 'cura', 'aumentar-hp', 'debuff', 'buff', 'defesa', 'controle', 'remocao', 'utilidade', 'suporte', 'deteccao'];
+            categoryFilters.forEach(cat => {
+                document.getElementById(`cat-${cat}`).addEventListener('change', applyFilters);
+            });
+
+            // Tipos de dano
+            const damageTypes = ['acido', 'contundente', 'cortante', 'eletrico', 'forca', 'gelido', 'fogo', 'necrotico', 'perfurante', 'psiquico', 'radiante', 'trovejante', 'venenoso'];
+            damageTypes.forEach(type => {
+                document.getElementById(`dmg-${type}`).addEventListener('change', applyFilters);
+            });
+
+            // Dropdowns
+            document.getElementById('filter-save').addEventListener('change', applyFilters);
+            document.getElementById('filter-circulo').addEventListener('change', applyFilters);
+
+            // Range slider
+            document.getElementById('range-alcance').addEventListener('input', updateRangeValue);
+            document.getElementById('range-alcance').addEventListener('change', applyFilters);
+
+            // Atributos
+            ['str', 'dex', 'con', 'int', 'wis', 'cha', 'bp', 'spellcasting'].forEach(attr => {
+                document.getElementById(attr).addEventListener('change', updateResults);
+            });
+        }
+
+        // Atualizar valor do range
+        function updateRangeValue() {
+            const slider = document.getElementById('range-alcance');
+            const valueDisplay = document.getElementById('range-value');
+            const value = parseInt(slider.value);
+            
+            if (value === 10) {
+                valueDisplay.textContent = 'Todos';
+            } else {
+                valueDisplay.textContent = rangeValues[value];
+            }
+        }
+
+        // Aplicar filtros
+        function applyFilters() {
+            filteredData = ddData.filter(item => {
+                // Filtro Combate
+                if (document.getElementById('filter-combate').checked) {
+                    if (!item.$combat_or_exploration || !item.$combat_or_exploration.includes('Combate')) {
+                        return false;
+                    }
+                }
+
+                // Filtro Ação Bônus (mostra itens que NÃO têm "Ação" em $action_or_bonus)
+                if (document.getElementById('filter-acao-bonus').checked) {
+                    if (item.$action_or_bonus && item.$action_or_bonus.includes('Ação') && !item.$action_or_bonus.includes('Bônus')) {
+                        return false;
+                    }
+                }
+
+                // Filtro Sem Concentração
+                if (document.getElementById('filter-sem-concentracao').checked) {
+                    if (item.$concentration === '✅') {
+                        return false;
+                    }
+                }
+
+                // Filtro Ritual
+                if (document.getElementById('filter-ritual').checked) {
+                    if (!item.$ritual || item.$ritual === 'Não' || item.$ritual === 'NÃO') {
+                        return false;
+                    }
+                }
+
+                // Filtro Prepared
+                if (document.getElementById('filter-prepared').checked) {
+                    if (!item.$is_prepared) {
+                        return false;
+                    }
+                }
+
+                // Filtros de Categoria
+                const categoryFilters = ['dano', 'cura', 'aumentar-hp', 'debuff', 'buff', 'defesa', 'controle', 'remocao', 'utilidade', 'suporte', 'deteccao'];
+                const selectedCategories = categoryFilters.filter(cat => document.getElementById(`cat-${cat}`).checked);
+                
+                if (selectedCategories.length > 0) {
+                    const categoryMap = {
+                        'dano': 'Dano',
+                        'cura': 'Cura',
+                        'aumentar-hp': 'Aumentar HP',
+                        'debuff': 'Debuff',
+                        'buff': 'Buff',
+                        'defesa': 'Defesa',
+                        'controle': 'Controle',
+                        'remocao': 'Remoção',
+                        'utilidade': 'Utilidade',
+                        'suporte': 'Suporte',
+                        'deteccao': 'Detecção'
+                    };
+
+                    const hasCategory = selectedCategories.some(cat => {
+                        const categoryName = categoryMap[cat];
+                        return item.$categories && item.$categories.includes(categoryName);
+                    });
+
+                    if (!hasCategory) {
+                        return false;
+                    }
+                }
+
+                // Filtros de Tipo de Dano
+                const damageTypes = ['acido', 'contundente', 'cortante', 'eletrico', 'forca', 'gelido', 'fogo', 'necrotico', 'perfurante', 'psiquico', 'radiante', 'trovejante', 'venenoso'];
+                const selectedDamageTypes = damageTypes.filter(type => document.getElementById(`dmg-${type}`).checked);
+                
+                if (selectedDamageTypes.length > 0) {
+                    const damageMap = {
+                        'acido': 'Ácido',
+                        'contundente': 'Contundente',
+                        'cortante': 'Cortante',
+                        'eletrico': 'Elétrico',
+                        'forca': 'Força',
+                        'gelido': 'Gélido',
+                        'fogo': 'Fogo',
+                        'necrotico': 'Necrótico',
+                        'perfurante': 'Perfurante',
+                        'psiquico': 'Psíquico',
+                        'radiante': 'Radiante',
+                        'trovejante': 'Trovejante',
+                        'venenoso': 'Venenoso'
+                    };
+
+                    const hasDamageType = selectedDamageTypes.some(type => {
+                        const damageTypeName = damageMap[type];
+                        return item.$damage_type && item.$damage_type.includes(damageTypeName);
+                    });
+
+                    if (!hasDamageType) {
+                        return false;
+                    }
+                }
+
+                // Filtro Save
+                const saveFilter = document.getElementById('filter-save').value;
+                if (saveFilter && item.$save && item.$save !== saveFilter) {
+                    return false;
+                }
+
+                // Filtro Círculo
+                const circuloFilter = document.getElementById('filter-circulo').value;
+                if (circuloFilter && item.$circle_slot !== circuloFilter) {
+                    return false;
+                }
+
+                // Filtro Alcance
+                const rangeSlider = document.getElementById('range-alcance');
+                const rangeValue = parseInt(rangeSlider.value);
+                if (rangeValue < 10) { // Se não for "Todos"
+                    const targetRange = rangeValues[rangeValue];
+                    if (!item.$distance || !item.$distance.includes(targetRange)) {
+                        return false;
+                    }
+                }
+
+                return true;
+            });
+
+            updateResults();
+        }
+
+        // Calcular dano/cura com base no atributo de spellcasting
+        function calculateDamageHeal(damageHeal, spellcastingAttr, attributes) {
+            if (!damageHeal || damageHeal === '—' || damageHeal === null) {
+                return damageHeal;
+            }
+
+            const scaValue = attributes[spellcastingAttr.toLowerCase()];
+            let result = damageHeal.replace(/SCA/g, scaValue);
+            
+            // Substituir outros atributos se presentes
+            result = result.replace(/WIS/g, attributes.wis);
+            result = result.replace(/CHA/g, attributes.cha);
+            result = result.replace(/STR/g, attributes.str);
+            result = result.replace(/DEX/g, attributes.dex);
+            result = result.replace(/CON/g, attributes.con);
+            result = result.replace(/INT/g, attributes.int);
+            result = result.replace(/BP/g, attributes.bp);
+
+            return result;
+        }
+
+        // Calcular range min-max para average_number
+        function calculateAverageNumber(damageHeal, spellcastingAttr, attributes) {
+            if (!damageHeal || damageHeal === '—' || damageHeal === null) {
+                return '—';
+            }
+
+            const scaValue = attributes[spellcastingAttr.toLowerCase()];
+            
+            // Procurar por padrões de dados (ex: 1d8, 2d6, etc.)
+            const dicePattern = /(\d+)d(\d+)/g;
+            let match;
+            let min = 0;
+            let max = 0;
+            let hasModifier = false;
+
+            // Encontrar todos os dados
+            while ((match = dicePattern.exec(damageHeal)) !== null) {
+                const numDice = parseInt(match[1]);
+                const diceSize = parseInt(match[2]);
+                min += numDice * 1; // Mínimo de cada dado é 1
+                max += numDice * diceSize; // Máximo de cada dado é o tamanho do dado
+                hasModifier = true;
+            }
+
+            // Adicionar modificadores
+            if (damageHeal.includes('SCA') || damageHeal.includes(spellcastingAttr)) {
+                min += scaValue;
+                max += scaValue;
+                hasModifier = true;
+            }
+
+            // Verificar outros modificadores numéricos
+            const modifierPattern = /[+\-]\s*(\d+)/g;
+            let modMatch;
+            while ((modMatch = modifierPattern.exec(damageHeal)) !== null) {
+                const modifier = parseInt(modMatch[1]);
+                if (damageHeal.charAt(modMatch.index) === '+') {
+                    min += modifier;
+                    max += modifier;
+                } else {
+                    min -= modifier;
+                    max -= modifier;
+                }
+                hasModifier = true;
+            }
+
+            return hasModifier ? `${min}-${max}` : '—';
+        }
+
+        // Atualizar resultados
+        function updateResults() {
+            const container = document.getElementById('results-container');
+            const countElement = document.getElementById('results-count');
+            
+            // Obter valores dos atributos
+            const attributes = {
+                str: parseInt(document.getElementById('str').value) || 0,
+                dex: parseInt(document.getElementById('dex').value) || 0,
+                con: parseInt(document.getElementById('con').value) || 0,
+                int: parseInt(document.getElementById('int').value) || 0,
+                wis: parseInt(document.getElementById('wis').value) || 0,
+                cha: parseInt(document.getElementById('cha').value) || 0,
+                bp: parseInt(document.getElementById('bp').value) || 0
+            };
+            
+            const spellcastingAttr = document.getElementById('spellcasting').value;
+            
+            countElement.textContent = `${filteredData.length} resultado(s) encontrado(s)`;
+            
+            container.innerHTML = '';
+            
+            filteredData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'result-card';
+                
+                const calculatedDamageHeal = calculateDamageHeal(item.$damage_heal, spellcastingAttr, attributes);
+                const calculatedAverageNumber = calculateAverageNumber(item.$damage_heal, spellcastingAttr, attributes);
+                
+                card.innerHTML = `
+                    <div class="card-title">${item.$move_name}</div>
+                    <div class="card-details">
+                        <div class="card-detail">
+                            <span><strong>Tipo:</strong></span>
+                            <span>${item.$type || '—'}</span>
+                        </div>
+                        <div class="card-detail">
+                            <span><strong>Ação:</strong></span>
+                            <span>${item.$action_or_bonus || '—'}</span>
+                        </div>
+                        <div class="card-detail">
+                            <span><strong>Círculo:</strong></span>
+                            <span>${item.$circle_slot || '—'}</span>
+                        </div>
+                        <div class="card-detail">
+                            <span><strong>Alcance:</strong></span>
+                            <span>${item.$distance || '—'}</span>
+                        </div>
+                        <div class="card-detail">
+                            <span><strong>Duração:</strong></span>
+                            <span>${item.$duration || '—'}</span>
+                        </div>
+                        <div class="card-detail">
+                            <span><strong>Save:</strong></span>
+                            <span>${item.$save || '—'}</span>
+                        </div>
+                        <div class="card-detail">
+                            <span><strong>Dano/Cura:</strong></span>
+                            <span>${calculatedDamageHeal || '—'}</span>
+                        </div>
+                        <div class="card-detail">
+                            <span><strong>Tipo Dano:</strong></span>
+                            <span>${item.$damage_type || '—'}</span>
+                        </div>
+                        <div class="card-detail">
+                            <span><strong>Min-Máx:</strong></span>
+                            <span>${calculatedAverageNumber}</span>
+                        </div>
+                        <div class="card-detail">
+                            <span><strong>Categorias:</strong></span>
+                            <span>${item.$categories || '—'}</span>
+                        </div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        ${item.$is_prepared ? '<span class="tag prepared-tag">Prepared</span>' : ''}
+                        ${item.$concentration === '✅' ? '<span class="tag concentration-tag">Concentração</span>' : ''}
+                        ${item.$ritual && item.$ritual !== 'Não' && item.$ritual !== 'NÃO' ? '<span class="tag ritual-tag">Ritual</span>' : ''}
+                    </div>
+                    ${item.$description ? `<div class="card-description">${item.$description}</div>` : ''}
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        // Limpar todos os filtros
+        function clearAllFilters() {
+            // Limpar checkboxes
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+            
+            // Limpar dropdowns
+            document.getElementById('filter-save').value = '';
+            document.getElementById('filter-circulo').value = '';
+            
+            // Resetar range slider
+            document.getElementById('range-alcance').value = 10;
+            updateRangeValue();
+            
+            // Resetar dados filtrados
+            filteredData = [...ddData];
+            updateResults();
+        }
+
+        // Inicializar quando a página carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            updateRangeValue();
+        });
+    </script>
+</body>
+</html>
