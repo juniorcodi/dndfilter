@@ -13,7 +13,8 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #222;
+            color: #e0e0e0;
             min-height: 100vh;
             padding: 20px;
         }
@@ -21,14 +22,14 @@
         .container {
             max-width: 1400px;
             margin: 0 auto;
-            background: white;
+            background: #333;
             border-radius: 15px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
             overflow: hidden;
         }
 
         .header {
-            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
             color: white;
             padding: 30px;
             text-align: center;
@@ -37,13 +38,13 @@
         .header h1 {
             font-size: 2.5rem;
             margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
         }
 
         .filters-section {
             padding: 30px;
-            background: #f8f9fa;
-            border-bottom: 2px solid #e9ecef;
+            background: #2a2a2a;
+            border-bottom: 2px solid #444;
         }
 
         .attributes-section {
@@ -52,9 +53,9 @@
             gap: 15px;
             margin-bottom: 30px;
             padding: 20px;
-            background: white;
+            background: #333;
             border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
         }
 
         .attribute-input {
@@ -66,16 +67,18 @@
         .attribute-input label {
             font-weight: bold;
             margin-bottom: 5px;
-            color: #2c3e50;
+            color: #e0e0e0;
         }
 
         .attribute-input input, .attribute-input select {
             width: 80px;
             padding: 8px;
-            border: 2px solid #ddd;
+            border: 2px solid #555;
             border-radius: 5px;
             text-align: center;
             font-size: 16px;
+            background: #444;
+            color: #e0e0e0;
             transition: border-color 0.3s;
         }
 
@@ -86,19 +89,43 @@
 
         .filters-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: 1fr 1fr 1fr;
             gap: 25px;
+            align-items: start;
+        }
+
+        .ranges-section {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .range-container {
+            background: #333;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            flex: 1;
+        }
+
+        .range-container h4 {
+            color: #e0e0e0;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 8px;
         }
 
         .filter-group {
-            background: white;
+            background: #333;
             padding: 20px;
             border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
         }
 
         .filter-group h3 {
-            color: #2c3e50;
+            color: #e0e0e0;
             margin-bottom: 15px;
             font-size: 1.2rem;
             border-bottom: 2px solid #667eea;
@@ -106,8 +133,8 @@
         }
 
         .checkbox-group {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            display: flex;
+            flex-wrap: wrap;
             gap: 10px;
         }
 
@@ -117,10 +144,11 @@
             padding: 8px;
             border-radius: 5px;
             transition: background-color 0.3s;
+            white-space: nowrap;
         }
 
         .checkbox-item:hover {
-            background-color: #f8f9fa;
+            background-color: #444;
         }
 
         .checkbox-item input[type="checkbox"] {
@@ -128,13 +156,35 @@
             transform: scale(1.2);
         }
 
+        .checkbox-item label {
+            color: #e0e0e0;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        /* Cores de fundo para as categorias */
+        .cat-dano { background-color: rgba(139,0,0,0.3); }
+        .cat-cura { background-color: rgba(80,200,120,0.3); }
+        .cat-aumentar-hp { background-color: rgba(64,224,208,0.3); }
+        .cat-debuff { background-color: rgba(128,0,128,0.3); }
+        .cat-buff { background-color: rgba(255,215,0,0.3); }
+        .cat-defesa { background-color: rgba(192,192,192,0.3); }
+        .cat-controle { background-color: rgba(138,43,226,0.3); }
+        .cat-remocao { background-color: rgba(255,255,224,0.3); }
+        .cat-utilidade { background-color: rgba(70,130,180,0.3); }
+        .cat-suporte { background-color: rgba(184,134,11,0.3); }
+        .cat-deteccao { background-color: rgba(15,82,186,0.3); }
+
         .dropdown-group select {
             width: 100%;
             padding: 10px;
-            border: 2px solid #ddd;
+            border: 2px solid #555;
             border-radius: 5px;
             font-size: 16px;
-            background: white;
+            background: #444;
+            color: #e0e0e0;
             transition: border-color 0.3s;
         }
 
@@ -150,18 +200,20 @@
         .range-slider {
             width: 100%;
             margin: 15px 0;
+            background: #444;
         }
 
         .range-labels {
             display: flex;
             justify-content: space-between;
             font-size: 12px;
-            color: #666;
+            color: #aaa;
             margin-top: 5px;
         }
 
         .results-section {
             padding: 30px;
+            background: #2a2a2a;
         }
 
         .results-header {
@@ -173,7 +225,7 @@
 
         .results-count {
             font-size: 1.2rem;
-            color: #2c3e50;
+            color: #e0e0e0;
             font-weight: bold;
         }
 
@@ -199,23 +251,41 @@
         }
 
         .result-card {
-            background: white;
+            background: #333;
             border-radius: 10px;
             padding: 20px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            border-left: 4px solid #667eea;
-            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+
+        .result-card.out-of-range {
+            background: #1a1a1a;
+            opacity: 0.6;
         }
 
         .result-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.3);
         }
+
+        /* Cores por categoria */
+        .card-dano { border-left-color: #8B0000; box-shadow: 0 4px 6px rgba(139,0,0,0.3); }
+        .card-cura { border-left-color: #50C878; box-shadow: 0 4px 6px rgba(80,200,120,0.3); }
+        .card-aumentar-hp { border-left-color: #40E0D0; box-shadow: 0 4px 6px rgba(64,224,208,0.3); }
+        .card-debuff { border-left-color: #800080; box-shadow: 0 4px 6px rgba(128,0,128,0.3); }
+        .card-buff { border-left-color: #FFD700; box-shadow: 0 4px 6px rgba(255,215,0,0.3); }
+        .card-defesa { border-left-color: #C0C0C0; box-shadow: 0 4px 6px rgba(192,192,192,0.3); }
+        .card-controle { border-left-color: #8A2BE2; box-shadow: 0 4px 6px rgba(138,43,226,0.3); }
+        .card-remocao { border-left-color: #FFFFE0; box-shadow: 0 4px 6px rgba(255,255,224,0.3); }
+        .card-utilidade { border-left-color: #4682B4; box-shadow: 0 4px 6px rgba(70,130,180,0.3); }
+        .card-suporte { border-left-color: #B8860B; box-shadow: 0 4px 6px rgba(184,134,11,0.3); }
+        .card-deteccao { border-left-color: #0F52BA; box-shadow: 0 4px 6px rgba(15,82,186,0.3); }
 
         .card-title {
             font-size: 1.3rem;
             font-weight: bold;
-            color: #2c3e50;
+            color: #e0e0e0;
             margin-bottom: 10px;
         }
 
@@ -232,16 +302,20 @@
         }
 
         .card-detail strong {
-            color: #34495e;
+            color: #ccc;
+        }
+
+        .card-detail span:last-child {
+            color: #e0e0e0;
         }
 
         .card-description {
             margin-top: 15px;
             padding-top: 15px;
-            border-top: 1px solid #eee;
+            border-top: 1px solid #555;
             font-size: 14px;
             line-height: 1.4;
-            color: #555;
+            color: #bbb;
         }
 
         .tag {
@@ -266,6 +340,53 @@
             background: #f39c12;
         }
 
+        .spell-list-section {
+            padding: 30px;
+            background: #2a2a2a;
+            border-top: 2px solid #444;
+        }
+
+        .spell-list-section h3 {
+            color: #e0e0e0;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        .spell-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 10px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            background: #333;
+            border-radius: 10px;
+        }
+
+        .spell-item {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .spell-item:hover {
+            background-color: #444;
+        }
+
+        .spell-item input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .spell-item label {
+            color: #e0e0e0;
+            cursor: pointer;
+            flex: 1;
+        }
+
         @media (max-width: 768px) {
             .filters-grid {
                 grid-template-columns: 1fr;
@@ -277,6 +398,10 @@
             
             .attributes-section {
                 grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            }
+
+            .checkbox-group {
+                flex-direction: column;
             }
         }
     </style>
@@ -293,27 +418,27 @@
             <div class="attributes-section">
                 <div class="attribute-input">
                     <label for="str">STR</label>
-                    <input type="number" id="str" value="2" min="0" max="30">
+                    <input type="number" id="str" value="2" min="-10" max="30">
                 </div>
                 <div class="attribute-input">
                     <label for="dex">DEX</label>
-                    <input type="number" id="dex" value="2" min="0" max="30">
+                    <input type="number" id="dex" value="2" min="-10" max="30">
                 </div>
                 <div class="attribute-input">
                     <label for="con">CON</label>
-                    <input type="number" id="con" value="2" min="0" max="30">
+                    <input type="number" id="con" value="2" min="-10" max="30">
                 </div>
                 <div class="attribute-input">
                     <label for="int">INT</label>
-                    <input type="number" id="int" value="2" min="0" max="30">
+                    <input type="number" id="int" value="2" min="-10" max="30">
                 </div>
                 <div class="attribute-input">
                     <label for="wis">WIS</label>
-                    <input type="number" id="wis" value="2" min="0" max="30">
+                    <input type="number" id="wis" value="2" min="-10" max="30">
                 </div>
                 <div class="attribute-input">
                     <label for="cha">CHA</label>
-                    <input type="number" id="cha" value="2" min="0" max="30">
+                    <input type="number" id="cha" value="2" min="-10" max="30">
                 </div>
                 <div class="attribute-input">
                     <label for="bp">BP</label>
@@ -337,11 +462,28 @@
                 <!-- Filtros Principais -->
                 <div class="filter-group">
                     <h3>Filtros Principais</h3>
+                    <div style="margin-bottom: 15px;">
+                        <label for="filter-combate-exploracacao" style="display: block; margin-bottom: 5px; color: #e0e0e0;">Combate/Exploração:</label>
+                        <select id="filter-combate-exploracacao" class="dropdown-group" style="width: 100%; padding: 10px; border: 2px solid #555; border-radius: 5px; background: #444; color: #e0e0e0;">
+                            <option value="">Todos</option>
+                            <option value="combate">Apenas Combate</option>
+                            <option value="exploracacao">Apenas Exploração</option>
+                            <option value="ambos">Combate e Exploração</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label for="filter-save" style="display: block; margin-bottom: 5px; color: #e0e0e0;">Save:</label>
+                        <select id="filter-save" style="width: 100%; padding: 10px; border: 2px solid #555; border-radius: 5px; background: #444; color: #e0e0e0;">
+                            <option value="">Todos</option>
+                            <option value="STR">STR</option>
+                            <option value="DEX">DEX</option>
+                            <option value="CON">CON</option>
+                            <option value="INT">INT</option>
+                            <option value="WIS">WIS</option>
+                            <option value="CHA">CHA</option>
+                        </select>
+                    </div>
                     <div class="checkbox-group">
-                        <div class="checkbox-item">
-                            <input type="checkbox" id="filter-combate">
-                            <label for="filter-combate">Combate</label>
-                        </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="filter-acao-bonus">
                             <label for="filter-acao-bonus">Ação Bônus</label>
@@ -367,47 +509,47 @@
                     <div class="checkbox-group">
                         <div class="checkbox-item">
                             <input type="checkbox" id="cat-dano">
-                            <label for="cat-dano">Dano</label>
+                            <label for="cat-dano" class="cat-dano">Dano</label>
                         </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="cat-cura">
-                            <label for="cat-cura">Cura</label>
+                            <label for="cat-cura" class="cat-cura">Cura</label>
                         </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="cat-aumentar-hp">
-                            <label for="cat-aumentar-hp">Aumentar HP</label>
+                            <label for="cat-aumentar-hp" class="cat-aumentar-hp">Aumentar HP</label>
                         </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="cat-debuff">
-                            <label for="cat-debuff">Debuff</label>
+                            <label for="cat-debuff" class="cat-debuff">Debuff</label>
                         </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="cat-buff">
-                            <label for="cat-buff">Buff</label>
+                            <label for="cat-buff" class="cat-buff">Buff</label>
                         </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="cat-defesa">
-                            <label for="cat-defesa">Defesa</label>
+                            <label for="cat-defesa" class="cat-defesa">Defesa</label>
                         </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="cat-controle">
-                            <label for="cat-controle">Controle</label>
+                            <label for="cat-controle" class="cat-controle">Controle</label>
                         </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="cat-remocao">
-                            <label for="cat-remocao">Remoção</label>
+                            <label for="cat-remocao" class="cat-remocao">Remoção</label>
                         </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="cat-utilidade">
-                            <label for="cat-utilidade">Utilidade</label>
+                            <label for="cat-utilidade" class="cat-utilidade">Utilidade</label>
                         </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="cat-suporte">
-                            <label for="cat-suporte">Suporte</label>
+                            <label for="cat-suporte" class="cat-suporte">Suporte</label>
                         </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="cat-deteccao">
-                            <label for="cat-deteccao">Detecção</label>
+                            <label for="cat-deteccao" class="cat-deteccao">Detecção</label>
                         </div>
                     </div>
                 </div>
@@ -470,60 +612,67 @@
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <!-- Dropdowns -->
-                <div class="filter-group">
-                    <h3>Save</h3>
-                    <div class="dropdown-group">
-                        <select id="filter-save">
-                            <option value="">Todos</option>
-                            <option value="STR">STR</option>
-                            <option value="DEX">DEX</option>
-                            <option value="CON">CON</option>
-                            <option value="INT">INT</option>
-                            <option value="WIS">WIS</option>
-                            <option value="CHA">CHA</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="filter-group">
-                    <h3>Círculo</h3>
-                    <div class="dropdown-group">
-                        <select id="filter-circulo">
-                            <option value="">Todos</option>
-                            <option value="—">Truque</option>
-                            <option value="1º">1º</option>
-                            <option value="2º">2º</option>
-                            <option value="3º">3º</option>
-                            <option value="4º">4º</option>
-                            <option value="5º">5º</option>
-                            <option value="6º">6º</option>
-                            <option value="7º">7º</option>
-                            <option value="8º">8º</option>
-                            <option value="9º">9º</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Range de Alcance -->
-                <div class="filter-group">
-                    <h3>Alcance</h3>
-                    <div class="range-group">
-                        <input type="range" id="range-alcance" class="range-slider" min="0" max="10" value="10">
-                        <div class="range-labels">
-                            <span>Pessoal</span>
-                            <span>Toque</span>
-                            <span>3m</span>
-                            <span>4.5m</span>
-                            <span>9m</span>
-                            <span>18m</span>
-                            <span>36m</span>
-                            <span>300m</span>
-                            <span>—</span>
+            <!-- Ranges Section -->
+            <div class="ranges-section" style="margin-top: 25px;">
+                <div class="range-container">
+                    <h4>Espaços Disponíveis</h4>
+                    <div class="checkbox-group" style="display: grid; grid-template-columns: repeat(9, 1fr); gap: 10px; text-align: center;">
+                        <div class="checkbox-item" style="flex-direction: column;">
+                            <input type="checkbox" id="slot-1" checked>
+                            <label for="slot-1" style="font-size: 0.9rem; margin-top: 5px;">1º</label>
                         </div>
-                        <div id="range-value" style="text-align: center; margin-top: 10px; font-weight: bold;">Todos</div>
+                        <div class="checkbox-item" style="flex-direction: column;">
+                            <input type="checkbox" id="slot-2" checked>
+                            <label for="slot-2" style="font-size: 0.9rem; margin-top: 5px;">2º</label>
+                        </div>
+                        <div class="checkbox-item" style="flex-direction: column;">
+                            <input type="checkbox" id="slot-3" checked>
+                            <label for="slot-3" style="font-size: 0.9rem; margin-top: 5px;">3º</label>
+                        </div>
+                        <div class="checkbox-item" style="flex-direction: column;">
+                            <input type="checkbox" id="slot-4" checked>
+                            <label for="slot-4" style="font-size: 0.9rem; margin-top: 5px;">4º</label>
+                        </div>
+                        <div class="checkbox-item" style="flex-direction: column;">
+                            <input type="checkbox" id="slot-5" checked>
+                            <label for="slot-5" style="font-size: 0.9rem; margin-top: 5px;">5º</label>
+                        </div>
+                        <div class="checkbox-item" style="flex-direction: column;">
+                            <input type="checkbox" id="slot-6" checked>
+                            <label for="slot-6" style="font-size: 0.9rem; margin-top: 5px;">6º</label>
+                        </div>
+                        <div class="checkbox-item" style="flex-direction: column;">
+                            <input type="checkbox" id="slot-7" checked>
+                            <label for="slot-7" style="font-size: 0.9rem; margin-top: 5px;">7º</label>
+                        </div>
+                        <div class="checkbox-item" style="flex-direction: column;">
+                            <input type="checkbox" id="slot-8" checked>
+                            <label for="slot-8" style="font-size: 0.9rem; margin-top: 5px;">8º</label>
+                        </div>
+                        <div class="checkbox-item" style="flex-direction: column;">
+                            <input type="checkbox" id="slot-9" checked>
+                            <label for="slot-9" style="font-size: 0.9rem; margin-top: 5px;">9º</label>
+                        </div>
                     </div>
+                </div>
+                
+                <div class="range-container">
+                    <h4>Alcance</h4>
+                    <input type="range" id="range-alcance" class="range-slider" min="0" max="8" value="8">
+                    <div class="range-labels">
+                        <span>Pessoal</span>
+                        <span>Toque</span>
+                        <span>3m</span>
+                        <span>9m</span>
+                        <span>18m</span>
+                        <span>36m</span>
+                        <span>300m</span>
+                        <span>—</span>
+                        <span>Todos</span>
+                    </div>
+                    <div id="range-value" style="text-align: center; margin-top: 10px; font-weight: bold; color: #e0e0e0;">Todos</div>
                 </div>
             </div>
         </div>
@@ -537,6 +686,13 @@
                 <!-- Resultados serão inseridos aqui -->
             </div>
         </div>
+
+        <div class="spell-list-section">
+            <h3>📋 Gerenciar Magias Preparadas</h3>
+            <div class="spell-list" id="spell-list">
+                <!-- Lista de magias será inserida aqui -->
+            </div>
+        </div>
     </div>
 
     <script>
@@ -545,7 +701,8 @@
         let filteredData = [];
         
         // Mapeamento de alcances para o slider
-        const rangeValues = ['Pessoal', 'Toque', '3m', '4.5m', '9m', '18m', '36m', '300m', '—'];
+        const rangeValues = ['Pessoal', 'Toque', '3m', '9m', '18m', '36m', '300m', '—'];
+        const circleValues = ['Truque', '1º', '2º', '3º', '4º', '5º', '6º', '7º', '8º', '9º'];
         
         // Carregar dados JSON
         async function loadData() {
@@ -555,6 +712,7 @@
                 filteredData = [...ddData];
                 updateResults();
                 setupEventListeners();
+                populateSpellList();
             } catch (error) {
                 console.error('Erro ao carregar dados:', error);
                 document.getElementById('results-count').textContent = 'Erro ao carregar dados. Certifique-se de que está executando via servidor HTTP.';
@@ -564,7 +722,7 @@
         // Configurar event listeners
         function setupEventListeners() {
             // Filtros principais
-            document.getElementById('filter-combate').addEventListener('change', applyFilters);
+            document.getElementById('filter-combate-exploracacao').addEventListener('change', applyFilters);
             document.getElementById('filter-acao-bonus').addEventListener('change', applyFilters);
             document.getElementById('filter-sem-concentracao').addEventListener('change', applyFilters);
             document.getElementById('filter-ritual').addEventListener('change', applyFilters);
@@ -584,11 +742,12 @@
 
             // Dropdowns
             document.getElementById('filter-save').addEventListener('change', applyFilters);
-            document.getElementById('filter-circulo').addEventListener('change', applyFilters);
 
-            // Range slider
+            // Range sliders
             document.getElementById('range-alcance').addEventListener('input', updateRangeValue);
             document.getElementById('range-alcance').addEventListener('change', applyFilters);
+            document.getElementById('filter-circulo').addEventListener('input', updateCircleValue);
+            document.getElementById('filter-circulo').addEventListener('change', applyFilters);
 
             // Atributos
             ['str', 'dex', 'con', 'int', 'wis', 'cha', 'bp', 'spellcasting'].forEach(attr => {
@@ -596,26 +755,64 @@
             });
         }
 
-        // Atualizar valor do range
+        // Atualizar valor do range de alcance
         function updateRangeValue() {
             const slider = document.getElementById('range-alcance');
             const valueDisplay = document.getElementById('range-value');
             const value = parseInt(slider.value);
             
-            if (value === 10) {
+            if (value === 8) {
                 valueDisplay.textContent = 'Todos';
             } else {
-                valueDisplay.textContent = rangeValues[value];
+                valueDisplay.textContent = `Máx ${rangeValues[value]}`;
             }
+        }
+
+        // Atualizar valor do range de círculo
+        function updateCircleValue() {
+            const slider = document.getElementById('filter-circulo');
+            const valueDisplay = document.getElementById('circulo-value');
+            const value = parseInt(slider.value);
+            
+            if (value === 10) {
+                valueDisplay.textContent = 'Todos';
+            } else if (value === 0) {
+                valueDisplay.textContent = 'Apenas Truques';
+            } else {
+                valueDisplay.textContent = `Até ${circleValues[value]}`;
+            }
+        }
+
+        // Função para extrair números de uma string de distância
+        function extractDistanceNumber(distance) {
+            if (!distance) return 0;
+            if (distance.toLowerCase().includes('pessoal')) return 0;
+            if (distance.toLowerCase().includes('toque')) return 1;
+            
+            const match = distance.match(/(\d+(?:\.\d+)?)\s*m/);
+            if (match) {
+                return parseFloat(match[1]);
+            }
+            return 999; // Para casos como "—" ou indefinidos
         }
 
         // Aplicar filtros
         function applyFilters() {
             filteredData = ddData.filter(item => {
-                // Filtro Combate
-                if (document.getElementById('filter-combate').checked) {
-                    if (!item.$combat_or_exploration || !item.$combat_or_exploration.includes('Combate')) {
-                        return false;
+                // Filtro Combate/Exploração
+                const combateExploracaoFilter = document.getElementById('filter-combate-exploracacao').value;
+                if (combateExploracaoFilter) {
+                    const combatOrExploration = item.$combat_or_exploration || '';
+                    switch (combateExploracaoFilter) {
+                        case 'combate':
+                            if (!combatOrExploration.includes('Combate')) return false;
+                            break;
+                        case 'exploracacao':
+                            if (!combatOrExploration.includes('Exploração') || combatOrExploration.includes('Combate')) return false;
+                            break;
+                        case 'ambos':
+                            if (!combatOrExploration.includes('Combate') || !combatOrExploration.includes('Exploração')) return false;
+                            break;
                     }
                 }
 
@@ -713,21 +910,30 @@
                     return false;
                 }
 
-                // Filtro Círculo
-                const circuloFilter = document.getElementById('filter-circulo').value;
-                if (circuloFilter && item.$circle_slot !== circuloFilter) {
-                    return false;
-                }
-
-                // Filtro Alcance
-                const rangeSlider = document.getElementById('range-alcance');
-                const rangeValue = parseInt(rangeSlider.value);
-                if (rangeValue < 10) { // Se não for "Todos"
-                    const targetRange = rangeValues[rangeValue];
-                    if (!item.$distance || !item.$distance.includes(targetRange)) {
-                        return false;
+                // Filtro Espaços Disponíveis
+                const itemCircle = item.$circle_slot;
+                if (itemCircle && itemCircle !== 'Truque' && itemCircle !== '—') {
+                    const circleNumber = parseInt(itemCircle.replace('º', ''));
+                    const slotCheckbox = document.getElementById(`slot-${circleNumber}`);
+                    
+                    // Se o checkbox do círculo específico não está marcado, verificar se algum círculo superior está disponível
+                    if (slotCheckbox && !slotCheckbox.checked) {
+                        let hasHigherSlot = false;
+                        for (let i = circleNumber + 1; i <= 9; i++) {
+                            const higherSlot = document.getElementById(`slot-${i}`);
+                            if (higherSlot && higherSlot.checked) {
+                                hasHigherSlot = true;
+                                break;
+                            }
+                        }
+                        if (!hasHigherSlot) {
+                            return false;
+                        }
                     }
                 }
+
+                // Filtro Alcance - não filtra mais, apenas marca para dimming
+                // A lógica de dimming será aplicada no rendering dos cards
 
                 return true;
             });
@@ -742,16 +948,16 @@
             }
 
             const scaValue = attributes[spellcastingAttr.toLowerCase()];
-            let result = damageHeal.replace(/SCA/g, scaValue);
+            let result = damageHeal.replace(/SCA/g, `${scaValue}(${spellcastingAttr})`);
             
             // Substituir outros atributos se presentes
-            result = result.replace(/WIS/g, attributes.wis);
-            result = result.replace(/CHA/g, attributes.cha);
-            result = result.replace(/STR/g, attributes.str);
-            result = result.replace(/DEX/g, attributes.dex);
-            result = result.replace(/CON/g, attributes.con);
-            result = result.replace(/INT/g, attributes.int);
-            result = result.replace(/BP/g, attributes.bp);
+            result = result.replace(/\bWIS\b/g, `${attributes.wis}(WIS)`);
+            result = result.replace(/\bCHA\b/g, `${attributes.cha}(CHA)`);
+            result = result.replace(/\bSTR\b/g, `${attributes.str}(STR)`);
+            result = result.replace(/\bDEX\b/g, `${attributes.dex}(DEX)`);
+            result = result.replace(/\bCON\b/g, `${attributes.con}(CON)`);
+            result = result.replace(/\bINT\b/g, `${attributes.int}(INT)`);
+            result = result.replace(/\bBP\b/g, `${attributes.bp}(BP)`);
 
             return result;
         }
@@ -805,6 +1011,91 @@
             return hasModifier ? `${min}-${max}` : '—';
         }
 
+        // Determinar a cor do card baseada na categoria principal
+        function getCardColorClass(categories) {
+            if (!categories) return '';
+            
+            const categoryColorMap = {
+                'Dano': 'card-dano',
+                'Cura': 'card-cura',
+                'Aumentar HP': 'card-aumentar-hp',
+                'Debuff': 'card-debuff',
+                'Buff': 'card-buff',
+                'Defesa': 'card-defesa',
+                'Controle': 'card-controle',
+                'Remoção': 'card-remocao',
+                'Utilidade': 'card-utilidade',
+                'Suporte': 'card-suporte',
+                'Detecção': 'card-deteccao'
+            };
+
+            // Prioridade para determinar a cor (primeira categoria encontrada)
+            const priorityOrder = ['Dano', 'Cura', 'Aumentar HP', 'Debuff', 'Buff', 'Defesa', 'Controle', 'Remoção', 'Utilidade', 'Suporte', 'Detecção'];
+            
+            for (const category of priorityOrder) {
+                if (categories.includes(category)) {
+                    return categoryColorMap[category];
+                }
+            }
+            
+            return '';
+        }
+
+        // Verificar se um item está fora do alcance selecionado
+        function isOutOfRange(item) {
+            const rangeSlider = document.getElementById('range-alcance');
+            const rangeValue = parseInt(rangeSlider.value);
+            
+            if (rangeValue === 8) return false; // "Todos" selecionado
+            
+            const itemDistance = extractDistanceNumber(item.$distance);
+            const selectedDistance = rangeValue === 0 ? 0 :  // Pessoal
+                                   rangeValue === 1 ? 1 :  // Toque
+                                   rangeValue === 2 ? 3 :  // 3m
+                                   rangeValue === 3 ? 9 :  // 9m
+                                   rangeValue === 4 ? 18 : // 18m
+                                   rangeValue === 5 ? 36 : // 36m
+                                   rangeValue === 6 ? 300 : // 300m
+                                   999; // "—"
+            
+            // Se o alcance da magia é MENOR que o selecionado, está fora do alcance (deve ser esmaecida)
+            return itemDistance < selectedDistance && itemDistance !== 999;
+        }
+
+        // Determinar o label correto baseado na categoria principal
+        function getDamageHealLabel(categories, damageHealValue) {
+            // Se não há valor de dano/cura, não mostrar label
+            if (!damageHealValue || damageHealValue === '—' || damageHealValue === null) {
+                return null;
+            }
+            
+            if (!categories) return 'Efeito';
+            
+            // Prioridade para determinar o label
+            const categoryLabels = {
+                'Dano': 'Dano',
+                'Cura': 'Cura',
+                'Aumentar HP': 'Aumentar HP',
+                'Debuff': 'Debuff',
+                'Buff': 'Buff',
+                'Defesa': 'Defesa',
+                'Controle': 'Controle',
+                'Remoção': 'Remoção',
+                'Utilidade': 'Utilidade',
+                'Suporte': 'Suporte',
+                'Detecção': 'Detecção'
+            };
+            
+            // Procurar pela primeira categoria que tem um label
+            for (const [category, label] of Object.entries(categoryLabels)) {
+                if (categories.includes(category)) {
+                    return label;
+                }
+            }
+            
+            return 'Efeito';
+        }
+
         // Atualizar resultados
         function updateResults() {
             const container = document.getElementById('results-container');
@@ -829,10 +1120,13 @@
             
             filteredData.forEach(item => {
                 const card = document.createElement('div');
-                card.className = 'result-card';
+                const colorClass = getCardColorClass(item.$categories);
+                const outOfRangeClass = isOutOfRange(item) ? 'out-of-range' : '';
+                card.className = `result-card ${colorClass} ${outOfRangeClass}`;
                 
                 const calculatedDamageHeal = calculateDamageHeal(item.$damage_heal, spellcastingAttr, attributes);
                 const calculatedAverageNumber = calculateAverageNumber(item.$damage_heal, spellcastingAttr, attributes);
+                const damageHealLabel = getDamageHealLabel(item.$categories, item.$damage_heal);
                 
                 card.innerHTML = `
                     <div class="card-title">${item.$move_name}</div>
@@ -861,10 +1155,10 @@
                             <span><strong>Save:</strong></span>
                             <span>${item.$save || '—'}</span>
                         </div>
-                        <div class="card-detail">
-                            <span><strong>Dano/Cura:</strong></span>
+                        ${damageHealLabel ? `<div class="card-detail">
+                            <span><strong>${damageHealLabel}:</strong></span>
                             <span>${calculatedDamageHeal || '—'}</span>
-                        </div>
+                        </div>` : ''}
                         <div class="card-detail">
                             <span><strong>Tipo Dano:</strong></span>
                             <span>${item.$damage_type || '—'}</span>
@@ -890,17 +1184,48 @@
             });
         }
 
+        // Popular lista de magias
+        function populateSpellList() {
+            const spellList = document.getElementById('spell-list');
+            spellList.innerHTML = '';
+            
+            ddData.forEach((item, index) => {
+                const spellItem = document.createElement('div');
+                spellItem.className = 'spell-item';
+                
+                spellItem.innerHTML = `
+                    <input type="checkbox" id="spell-${index}" ${item.$is_prepared ? 'checked' : ''} 
+                           onchange="toggleSpellPrepared(${index}, this.checked)">
+                    <label for="spell-${index}">${item.$move_name}</label>
+                `;
+                
+                spellList.appendChild(spellItem);
+            });
+        }
+
+        // Alternar status de preparado de uma magia
+        function toggleSpellPrepared(index, isPrepared) {
+            ddData[index].$is_prepared = isPrepared;
+            // Reaplicar filtros para atualizar os resultados
+            applyFilters();
+        }
+
         // Limpar todos os filtros
         function clearAllFilters() {
-            // Limpar checkboxes
-            document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+            // Limpar checkboxes (exceto spell slots e spell preparation)
+            document.querySelectorAll('input[type="checkbox"]:not([id^="spell-"]):not([id^="slot-"])').forEach(cb => cb.checked = false);
+            
+            // Marcar todos os spell slots como disponíveis
+            for (let i = 1; i <= 9; i++) {
+                document.getElementById(`slot-${i}`).checked = true;
+            }
             
             // Limpar dropdowns
+            document.getElementById('filter-combate-exploracacao').value = '';
             document.getElementById('filter-save').value = '';
-            document.getElementById('filter-circulo').value = '';
             
             // Resetar range slider
-            document.getElementById('range-alcance').value = 10;
+            document.getElementById('range-alcance').value = 8;
             updateRangeValue();
             
             // Resetar dados filtrados
@@ -908,10 +1233,40 @@
             updateResults();
         }
 
+        // Verificar se todos os filtros estão limpos
+        function areAllFiltersCleared() {
+            // Verificar checkboxes (exceto spell slots e spell preparation)
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]:not([id^="spell-"]):not([id^="slot-"])');
+            const anyChecked = Array.from(checkboxes).some(cb => cb.checked);
+            
+            // Verificar se todos os spell slots estão marcados
+            let allSlotsChecked = true;
+            for (let i = 1; i <= 9; i++) {
+                if (!document.getElementById(`slot-${i}`).checked) {
+                    allSlotsChecked = false;
+                    break;
+                }
+            }
+            
+            // Verificar dropdowns
+            const combateFilter = document.getElementById('filter-combate-exploracacao').value;
+            const saveFilter = document.getElementById('filter-save').value;
+            
+            // Verificar range
+            const rangeAlcance = parseInt(document.getElementById('range-alcance').value);
+            
+            return !anyChecked && allSlotsChecked && !combateFilter && !saveFilter && rangeAlcance === 8;
+        }
+
         // Inicializar quando a página carregar
         document.addEventListener('DOMContentLoaded', function() {
             loadData();
             updateRangeValue();
+            
+            // Event listeners para os espaços disponíveis
+            for (let i = 1; i <= 9; i++) {
+                document.getElementById(`slot-${i}`).addEventListener('change', updateResults);
+            }
         });
     </script>
 </body>
