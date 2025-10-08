@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Filtro de Moves D&D Clérigo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nova+Flat&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -12,39 +16,40 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Faculty Glyphic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background: #222;
             color: #e0e0e0;
-            min-height: 100vh;
+            line-height: 1.6;
             padding: 20px;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Nova Flat', serif;
         }
 
         .container {
             max-width: 1400px;
             margin: 0 auto;
-            background: #333;
-            border-radius: 15px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-            overflow: hidden;
         }
 
         .header {
-            background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
-            color: white;
-            padding: 30px;
             text-align: center;
+            margin-bottom: 40px;
         }
 
         .header h1 {
             font-size: 2.5rem;
             margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            color: #fff;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #ccc;
         }
 
         .filters-section {
-            padding: 30px;
-            background: #2a2a2a;
-            border-bottom: 2px solid #444;
+            margin-bottom: 30px;
         }
 
         .attributes-section {
@@ -55,7 +60,6 @@
             padding: 20px;
             background: #333;
             border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
         }
 
         .attribute-input {
@@ -67,69 +71,43 @@
         .attribute-input label {
             font-weight: bold;
             margin-bottom: 5px;
+            font-size: 0.9rem;
             color: #e0e0e0;
         }
 
-        .attribute-input input, .attribute-input select {
-            width: 80px;
+        .attribute-input input,
+        .attribute-input select {
+            width: 60px;
             padding: 8px;
             border: 2px solid #555;
             border-radius: 5px;
-            text-align: center;
-            font-size: 16px;
             background: #444;
             color: #e0e0e0;
-            transition: border-color 0.3s;
+            text-align: center;
+            font-weight: bold;
         }
 
-        .attribute-input input:focus, .attribute-input select:focus {
-            outline: none;
-            border-color: #667eea;
+        .attribute-input select {
+            width: 80px;
         }
 
         .filters-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 25px;
-            align-items: start;
-        }
-
-        .ranges-section {
-            display: flex;
-            flex-direction: row;
-            gap: 20px;
-            width: 100%;
-        }
-
-        .range-container {
-            background: #333;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-            flex: 1;
-        }
-
-        .range-container h4 {
-            color: #e0e0e0;
-            margin-bottom: 15px;
-            font-size: 1.1rem;
-            border-bottom: 2px solid #667eea;
-            padding-bottom: 8px;
+            margin-bottom: 25px;
         }
 
         .filter-group {
             background: #333;
             padding: 20px;
             border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
         }
 
         .filter-group h3 {
-            color: #e0e0e0;
             margin-bottom: 15px;
+            color: #fff;
             font-size: 1.2rem;
-            border-bottom: 2px solid #667eea;
-            padding-bottom: 8px;
         }
 
         .checkbox-group {
@@ -141,14 +119,8 @@
         .checkbox-item {
             display: flex;
             align-items: center;
-            padding: 8px;
-            border-radius: 5px;
-            transition: background-color 0.3s;
-            white-space: nowrap;
-        }
-
-        .checkbox-item:hover {
-            background-color: #444;
+            margin-right: 15px;
+            margin-bottom: 8px;
         }
 
         .checkbox-item input[type="checkbox"] {
@@ -157,63 +129,88 @@
         }
 
         .checkbox-item label {
-            color: #e0e0e0;
+            font-size: 0.9rem;
             cursor: pointer;
             padding: 4px 8px;
             border-radius: 4px;
-            transition: background-color 0.3s;
+            font-weight: bold;
+            margin-right: 5px;
+            display: inline-block;
+            font-family: 'Nova Flat', serif;
+            text-transform: uppercase;
+            font-size: 0.7rem;
         }
 
-        /* Cores de fundo para as categorias */
-        .cat-dano { background-color: rgba(139,0,0,0.3); }
-        .cat-cura { background-color: rgba(80,200,120,0.3); }
-        .cat-aumentar-hp { background-color: rgba(64,224,208,0.3); }
-        .cat-debuff { background-color: rgba(128,0,128,0.3); }
-        .cat-buff { background-color: rgba(255,215,0,0.3); }
-        .cat-defesa { background-color: rgba(192,192,192,0.3); }
-        .cat-controle { background-color: rgba(138,43,226,0.3); }
-        .cat-remocao { background-color: rgba(255,255,224,0.3); }
-        .cat-utilidade { background-color: rgba(70,130,180,0.3); }
-        .cat-suporte { background-color: rgba(184,134,11,0.3); }
-        .cat-deteccao { background-color: rgba(15,82,186,0.3); }
+        /* Cores das categorias */
+        .cat-dano { background-color: #8B0000; color: white; }
+        .cat-cura { background-color: #50C878; color: white; }
+        .cat-aumentar-hp { background-color: #40E0D0; color: white; }
+        .cat-debuff { background-color: #800080; color: white; }
+        .cat-buff { background-color: #FFD700; color: black; }
+        .cat-defesa { background-color: #C0C0C0; color: black; }
+        .cat-controle { background-color: #8A2BE2; color: white; }
+        .cat-remocao { background-color: #FFFFE0; color: black; }
+        .cat-utilidade { background-color: #4682B4; color: white; }
+        .cat-suporte { background-color: #B8860B; color: white; }
+        .cat-deteccao { background-color: #0F52BA; color: white; }
 
-        .dropdown-group select {
-            width: 100%;
-            padding: 10px;
-            border: 2px solid #555;
-            border-radius: 5px;
-            font-size: 16px;
-            background: #444;
-            color: #e0e0e0;
-            transition: border-color 0.3s;
+        .ranges-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
         }
 
-        .dropdown-group select:focus {
-            outline: none;
-            border-color: #667eea;
+        .range-container {
+            background: #333;
+            padding: 20px;
+            border-radius: 10px;
         }
 
-        .range-group {
-            margin-top: 15px;
+        .range-container h4 {
+            margin-bottom: 15px;
+            color: #fff;
+            font-size: 1.1rem;
         }
 
         .range-slider {
             width: 100%;
             margin: 15px 0;
-            background: #444;
+            -webkit-appearance: none;
+            height: 8px;
+            border-radius: 5px;
+            background: #555;
+            outline: none;
+        }
+
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4CAF50;
+            cursor: pointer;
+        }
+
+        .range-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4CAF50;
+            cursor: pointer;
+            border: none;
         }
 
         .range-labels {
             display: flex;
             justify-content: space-between;
-            font-size: 12px;
-            color: #aaa;
-            margin-top: 5px;
+            font-size: 0.8rem;
+            color: #ccc;
         }
 
         .results-section {
-            padding: 30px;
-            background: #2a2a2a;
+            margin-bottom: 30px;
         }
 
         .results-header {
@@ -225,23 +222,22 @@
 
         .results-count {
             font-size: 1.2rem;
-            color: #e0e0e0;
             font-weight: bold;
+            color: #fff;
         }
 
         .clear-filters {
-            background: #e74c3c;
+            padding: 10px 20px;
+            background: #ff4444;
             color: white;
             border: none;
-            padding: 10px 20px;
             border-radius: 5px;
             cursor: pointer;
-            font-size: 16px;
-            transition: background-color 0.3s;
+            font-weight: bold;
         }
 
         .clear-filters:hover {
-            background: #c0392b;
+            background: #ff6666;
         }
 
         .results-grid {
@@ -250,13 +246,13 @@
             gap: 20px;
         }
 
-        .result-card {
+        .card {
             background: #333;
             border-radius: 10px;
             padding: 20px;
             margin-bottom: 20px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-            transition: transform 0.2s;
+            border: 2px solid #555;
+            transition: transform 0.2s, border-color 0.2s;
         }
 
         .result-card.out-of-range {
@@ -266,114 +262,111 @@
 
         .result-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 15px rgba(0,0,0,0.3);
         }
 
-        /* Cores por categoria */
-        .card-dano { border-left-color: #8B0000; box-shadow: 0 4px 6px rgba(139,0,0,0.3); }
-        .card-cura { border-left-color: #50C878; box-shadow: 0 4px 6px rgba(80,200,120,0.3); }
-        .card-aumentar-hp { border-left-color: #40E0D0; box-shadow: 0 4px 6px rgba(64,224,208,0.3); }
-        .card-debuff { border-left-color: #800080; box-shadow: 0 4px 6px rgba(128,0,128,0.3); }
-        .card-buff { border-left-color: #FFD700; box-shadow: 0 4px 6px rgba(255,215,0,0.3); }
-        .card-defesa { border-left-color: #C0C0C0; box-shadow: 0 4px 6px rgba(192,192,192,0.3); }
-        .card-controle { border-left-color: #8A2BE2; box-shadow: 0 4px 6px rgba(138,43,226,0.3); }
-        .card-remocao { border-left-color: #FFFFE0; box-shadow: 0 4px 6px rgba(255,255,224,0.3); }
-        .card-utilidade { border-left-color: #4682B4; box-shadow: 0 4px 6px rgba(70,130,180,0.3); }
-        .card-suporte { border-left-color: #B8860B; box-shadow: 0 4px 6px rgba(184,134,11,0.3); }
-        .card-deteccao { border-left-color: #0F52BA; box-shadow: 0 4px 6px rgba(15,82,186,0.3); }
+        .card-header {
+            margin-bottom: 15px;
+        }
 
         .card-title {
             font-size: 1.3rem;
             font-weight: bold;
-            color: #e0e0e0;
+            color: #fff;
+            margin-bottom: 5px;
+            font-family: 'Nova Flat', serif;
+        }
+
+        .card-type-circle {
+            font-size: 0.9rem;
+            color: #ccc;
             margin-bottom: 10px;
         }
 
-        .card-details {
+        .card-content {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            font-size: 14px;
+            gap: 30px;
+            align-items: start;
         }
 
-        .card-detail {
+        .card-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .card-info-item {
             display: flex;
             justify-content: space-between;
+            align-items: center;
         }
 
-        .card-detail strong {
+        .card-info-label {
+            font-weight: bold;
             color: #ccc;
+            font-size: 0.9rem;
         }
 
-        .card-detail span:last-child {
-            color: #e0e0e0;
+        .card-info-value {
+            color: #fff;
+            font-size: 0.9rem;
+        }
+
+        .card-tags {
+            margin-top: 15px;
+        }
+
+        .card-tag {
+            display: inline-block;
+            padding: 4px 8px;
+            margin: 2px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .card-tag.prepared {
+            background: transparent;
+            border: 1px solid #888;
+            color: #888;
+        }
+
+        .card-tag.concentration {
+            background: #ff6b6b;
+            color: white;
         }
 
         .card-description {
             margin-top: 15px;
-            padding-top: 15px;
-            border-top: 1px solid #555;
-            font-size: 14px;
-            line-height: 1.4;
-            color: #bbb;
-        }
-
-        .tag {
-            display: inline-block;
-            background: #667eea;
-            color: white;
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-size: 12px;
-            margin: 2px;
-        }
-
-        .prepared-tag {
-            background: #27ae60;
-        }
-
-        .concentration-tag {
-            background: #e74c3c;
-        }
-
-        .ritual-tag {
-            background: #f39c12;
+            font-size: 0.9rem;
+            color: #ddd;
+            line-height: 1.5;
         }
 
         .spell-list-section {
-            padding: 30px;
-            background: #2a2a2a;
-            border-top: 2px solid #444;
+            background: #333;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
         }
 
         .spell-list-section h3 {
-            color: #e0e0e0;
             margin-bottom: 20px;
-            font-size: 1.5rem;
-            text-align: center;
+            color: #fff;
         }
 
         .spell-list {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
             gap: 10px;
-            max-height: 400px;
-            overflow-y: auto;
-            padding: 20px;
-            background: #333;
-            border-radius: 10px;
         }
 
         .spell-item {
             display: flex;
             align-items: center;
             padding: 8px;
+            background: #444;
             border-radius: 5px;
-            transition: background-color 0.3s;
-        }
-
-        .spell-item:hover {
-            background-color: #444;
         }
 
         .spell-item input[type="checkbox"] {
@@ -382,13 +375,83 @@
         }
 
         .spell-item label {
-            color: #e0e0e0;
             cursor: pointer;
-            flex: 1;
+            font-size: 0.9rem;
         }
+
+        /* Cores dinâmicas dos cards baseadas na categoria */
+        .card.dano { 
+            border-color: #8B0000; 
+            box-shadow: 0 2px 4px rgba(139, 0, 0, 0.3);
+        }
+        .card.dano .card-title { color: #8B0000; }
+        
+        .card.cura { 
+            border-color: #50C878; 
+            box-shadow: 0 2px 4px rgba(80, 200, 120, 0.3);
+        }
+        .card.cura .card-title { color: #50C878; }
+        
+        .card.aumentar-hp { 
+            border-color: #40E0D0; 
+            box-shadow: 0 2px 4px rgba(64, 224, 208, 0.3);
+        }
+        .card.aumentar-hp .card-title { color: #40E0D0; }
+        
+        .card.debuff { 
+            border-color: #800080; 
+            box-shadow: 0 2px 4px rgba(128, 0, 128, 0.3);
+        }
+        .card.debuff .card-title { color: #800080; }
+        
+        .card.buff { 
+            border-color: #FFD700; 
+            box-shadow: 0 2px 4px rgba(255, 215, 0, 0.3);
+        }
+        .card.buff .card-title { color: #FFD700; }
+        
+        .card.defesa { 
+            border-color: #C0C0C0; 
+            box-shadow: 0 2px 4px rgba(192, 192, 192, 0.3);
+        }
+        .card.defesa .card-title { color: #C0C0C0; }
+        
+        .card.controle { 
+            border-color: #8A2BE2; 
+            box-shadow: 0 2px 4px rgba(138, 43, 226, 0.3);
+        }
+        .card.controle .card-title { color: #8A2BE2; }
+        
+        .card.remocao { 
+            border-color: #FFFFE0; 
+            box-shadow: 0 2px 4px rgba(255, 255, 224, 0.3);
+        }
+        .card.remocao .card-title { color: #FFFFE0; }
+        
+        .card.utilidade { 
+            border-color: #4682B4; 
+            box-shadow: 0 2px 4px rgba(70, 130, 180, 0.3);
+        }
+        .card.utilidade .card-title { color: #4682B4; }
+        
+        .card.suporte { 
+            border-color: #B8860B; 
+            box-shadow: 0 2px 4px rgba(184, 134, 11, 0.3);
+        }
+        .card.suporte .card-title { color: #B8860B; }
+        
+        .card.deteccao { 
+            border-color: #0F52BA; 
+            box-shadow: 0 2px 4px rgba(15, 82, 186, 0.3);
+        }
+        .card.deteccao .card-title { color: #0F52BA; }
 
         @media (max-width: 768px) {
             .filters-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .ranges-section {
                 grid-template-columns: 1fr;
             }
             
@@ -409,8 +472,8 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>🎲 Filtro de Moves D&D Clérigo</h1>
-            <p>Para escolha de mmagias, ataques e etc.</p>
+            <h1>🎲 D&D Filtro de Magias e Habilidades</h1>
+            <p>Sistema filtragem para magias de clérigo</p>
         </div>
 
         <div class="filters-section">
@@ -464,11 +527,10 @@
                     <h3>Filtros Principais</h3>
                     <div style="margin-bottom: 15px;">
                         <label for="filter-combate-exploracacao" style="display: block; margin-bottom: 5px; color: #e0e0e0;">Combate/Exploração:</label>
-                        <select id="filter-combate-exploracacao" class="dropdown-group" style="width: 100%; padding: 10px; border: 2px solid #555; border-radius: 5px; background: #444; color: #e0e0e0;">
+                        <select id="filter-combate-exploracacao" style="width: 100%; padding: 10px; border: 2px solid #555; border-radius: 5px; background: #444; color: #e0e0e0;">
                             <option value="">Todos</option>
-                            <option value="combate">Apenas Combate</option>
-                            <option value="exploracacao">Apenas Exploração</option>
-                            <option value="ambos">Combate e Exploração</option>
+                            <option value="contem-combate">Contém Combate</option>
+                            <option value="contem-exploracao">Contém Exploração</option>
                         </select>
                     </div>
                     <div style="margin-bottom: 15px;">
@@ -615,7 +677,7 @@
             </div>
 
             <!-- Ranges Section -->
-            <div class="ranges-section" style="margin-top: 25px;">
+            <div class="ranges-section">
                 <div class="range-container">
                     <h4>Espaços Disponíveis</h4>
                     <div class="checkbox-group" style="display: grid; grid-template-columns: repeat(9, 1fr); gap: 10px; text-align: center;">
@@ -702,7 +764,6 @@
         
         // Mapeamento de alcances para o slider
         const rangeValues = ['Pessoal', 'Toque', '3m', '9m', '18m', '36m', '300m', '—'];
-        const circleValues = ['Truque', '1º', '2º', '3º', '4º', '5º', '6º', '7º', '8º', '9º'];
         
         // Carregar dados JSON
         async function loadData() {
@@ -746,8 +807,11 @@
             // Range sliders
             document.getElementById('range-alcance').addEventListener('input', updateRangeValue);
             document.getElementById('range-alcance').addEventListener('change', applyFilters);
-            document.getElementById('filter-circulo').addEventListener('input', updateCircleValue);
-            document.getElementById('filter-circulo').addEventListener('change', applyFilters);
+
+            // Spell slots
+            for (let i = 1; i <= 9; i++) {
+                document.getElementById(`slot-${i}`).addEventListener('change', applyFilters);
+            }
 
             // Atributos
             ['str', 'dex', 'con', 'int', 'wis', 'cha', 'bp', 'spellcasting'].forEach(attr => {
@@ -768,51 +832,37 @@
             }
         }
 
-        // Atualizar valor do range de círculo
-        function updateCircleValue() {
-            const slider = document.getElementById('filter-circulo');
-            const valueDisplay = document.getElementById('circulo-value');
-            const value = parseInt(slider.value);
-            
-            if (value === 10) {
-                valueDisplay.textContent = 'Todos';
-            } else if (value === 0) {
-                valueDisplay.textContent = 'Apenas Truques';
-            } else {
-                valueDisplay.textContent = `Até ${circleValues[value]}`;
-            }
-        }
-
-        // Função para extrair números de uma string de distância
         function extractDistanceNumber(distance) {
-            if (!distance) return 0;
-            if (distance.toLowerCase().includes('pessoal')) return 0;
-            if (distance.toLowerCase().includes('toque')) return 1;
+            if (!distance || distance === '—' || distance === '') return 999;
             
-            const match = distance.match(/(\d+(?:\.\d+)?)\s*m/);
+            // Casos especiais
+            if (distance.toLowerCase().includes('pessoal')) return 0;
+            if (distance.toLowerCase().includes('toque') || distance.toLowerCase().includes('corpo a corpo')) return 1;
+            
+            // Extrair números seguidos de 'm'
+            const match = distance.match(/(\d+)\s*m/);
             if (match) {
-                return parseFloat(match[1]);
+                return parseInt(match[1]);
             }
-            return 999; // Para casos como "—" ou indefinidos
+            
+            return 999; // Para casos não definidos
         }
 
         // Aplicar filtros
         function applyFilters() {
             filteredData = ddData.filter(item => {
                 // Filtro Combate/Exploração
-                const combateExploracaoFilter = document.getElementById('filter-combate-exploracacao').value;
-                if (combateExploracaoFilter) {
-                    const combatOrExploration = item.$combat_or_exploration || '';
-                    switch (combateExploracaoFilter) {
-                        case 'combate':
-                            if (!combatOrExploration.includes('Combate')) return false;
-                            break;
-                        case 'exploracacao':
-                            if (!combatOrExploration.includes('Exploração') || combatOrExploration.includes('Combate')) return false;
-                            break;
-                        case 'ambos':
-                            if (!combatOrExploration.includes('Combate') || !combatOrExploration.includes('Exploração')) return false;
-                            break;
+                const combateFilter = document.getElementById('filter-combate-exploracacao').value;
+                if (combateFilter) {
+                    const itemCombateExpl = item.$combat_or_exploration;
+                    if (combateFilter === 'contem-combate') {
+                        if (!itemCombateExpl || !itemCombateExpl.includes('Combate')) {
+                            return false;
+                        }
+                    } else if (combateFilter === 'contem-exploracao') {
+                        if (!itemCombateExpl || !itemCombateExpl.includes('Exploração')) {
+                            return false;
+                        }
                     }
                 }
 
@@ -825,115 +875,83 @@
 
                 // Filtro Sem Concentração
                 if (document.getElementById('filter-sem-concentracao').checked) {
-                    if (item.$concentration === '✅') {
+                    if (item.$concentration === true) {
                         return false;
                     }
                 }
 
                 // Filtro Ritual
                 if (document.getElementById('filter-ritual').checked) {
-                    if (!item.$ritual || item.$ritual === 'Não' || item.$ritual === 'NÃO') {
+                    if (!item.$ritual || item.$ritual !== true) {
                         return false;
                     }
                 }
 
                 // Filtro Prepared
                 if (document.getElementById('filter-prepared').checked) {
-                    if (!item.$is_prepared) {
+                    if (!item.$is_prepared || item.$is_prepared !== true) {
                         return false;
                     }
                 }
 
-                // Filtros de Categoria
+                // Filtros de categoria
                 const categoryFilters = ['dano', 'cura', 'aumentar-hp', 'debuff', 'buff', 'defesa', 'controle', 'remocao', 'utilidade', 'suporte', 'deteccao'];
-                const selectedCategories = categoryFilters.filter(cat => document.getElementById(`cat-${cat}`).checked);
+                const checkedCategories = categoryFilters.filter(cat => document.getElementById(`cat-${cat}`).checked);
                 
-                if (selectedCategories.length > 0) {
-                    const categoryMap = {
-                        'dano': 'Dano',
-                        'cura': 'Cura',
-                        'aumentar-hp': 'Aumentar HP',
-                        'debuff': 'Debuff',
-                        'buff': 'Buff',
-                        'defesa': 'Defesa',
-                        'controle': 'Controle',
-                        'remocao': 'Remoção',
-                        'utilidade': 'Utilidade',
-                        'suporte': 'Suporte',
-                        'deteccao': 'Detecção'
-                    };
-
-                    const hasCategory = selectedCategories.some(cat => {
-                        const categoryName = categoryMap[cat];
-                        return item.$categories && item.$categories.includes(categoryName);
+                if (checkedCategories.length > 0) {
+                    const itemCategories = item.$categories || '';
+                    const hasMatchingCategory = checkedCategories.some(cat => {
+                        const categoryName = cat.replace('-', ' ').replace('remocao', 'remoção').replace('deteccao', 'detecção');
+                        return itemCategories.toLowerCase().includes(categoryName.toLowerCase());
                     });
-
-                    if (!hasCategory) {
+                    
+                    if (!hasMatchingCategory) {
                         return false;
                     }
                 }
 
-                // Filtros de Tipo de Dano
+                // Filtros de tipo de dano
                 const damageTypes = ['acido', 'contundente', 'cortante', 'eletrico', 'forca', 'gelido', 'fogo', 'necrotico', 'perfurante', 'psiquico', 'radiante', 'trovejante', 'venenoso'];
-                const selectedDamageTypes = damageTypes.filter(type => document.getElementById(`dmg-${type}`).checked);
+                const checkedDamageTypes = damageTypes.filter(type => document.getElementById(`dmg-${type}`).checked);
                 
-                if (selectedDamageTypes.length > 0) {
-                    const damageMap = {
-                        'acido': 'Ácido',
-                        'contundente': 'Contundente',
-                        'cortante': 'Cortante',
-                        'eletrico': 'Elétrico',
-                        'forca': 'Força',
-                        'gelido': 'Gélido',
-                        'fogo': 'Fogo',
-                        'necrotico': 'Necrótico',
-                        'perfurante': 'Perfurante',
-                        'psiquico': 'Psíquico',
-                        'radiante': 'Radiante',
-                        'trovejante': 'Trovejante',
-                        'venenoso': 'Venenoso'
-                    };
-
-                    const hasDamageType = selectedDamageTypes.some(type => {
-                        const damageTypeName = damageMap[type];
-                        return item.$damage_type && item.$damage_type.includes(damageTypeName);
+                if (checkedDamageTypes.length > 0) {
+                    const itemDamageType = item.$damage_type || '';
+                    const hasMatchingDamageType = checkedDamageTypes.some(type => {
+                        let typeName = type.replace('acido', 'ácido').replace('eletrico', 'elétrico').replace('forca', 'força').replace('gelido', 'gélido').replace('necrotico', 'necrótico').replace('psiquico', 'psíquico').replace('trovejante', 'trovejante');
+                        return itemDamageType.toLowerCase().includes(typeName.toLowerCase());
                     });
-
-                    if (!hasDamageType) {
+                    
+                    if (!hasMatchingDamageType) {
                         return false;
                     }
                 }
 
                 // Filtro Save
                 const saveFilter = document.getElementById('filter-save').value;
-                if (saveFilter && item.$save && item.$save !== saveFilter) {
-                    return false;
+                if (saveFilter) {
+                    if (!item.$save || item.$save !== saveFilter) {
+                        return false;
+                    }
                 }
 
-                // Filtro Espaços Disponíveis
-                const itemCircle = item.$circle_slot;
-                if (itemCircle && itemCircle !== 'Truque' && itemCircle !== '—') {
-                    const circleNumber = parseInt(itemCircle.replace('º', ''));
-                    const slotCheckbox = document.getElementById(`slot-${circleNumber}`);
-                    
-                    // Se o checkbox do círculo específico não está marcado, verificar se algum círculo superior está disponível
-                    if (slotCheckbox && !slotCheckbox.checked) {
-                        let hasHigherSlot = false;
-                        for (let i = circleNumber + 1; i <= 9; i++) {
-                            const higherSlot = document.getElementById(`slot-${i}`);
-                            if (higherSlot && higherSlot.checked) {
-                                hasHigherSlot = true;
+                // Filtro Spell Slots (Espaços Disponíveis)
+                const spellCircle = item.$circle_slot;
+                if (spellCircle && spellCircle !== '—' && spellCircle !== 'Truque') {
+                    const circleNumber = parseInt(spellCircle.replace('º', ''));
+                    if (circleNumber >= 1 && circleNumber <= 9) {
+                        // Verificar se há algum slot de nível igual ou superior disponível
+                        let hasAvailableSlot = false;
+                        for (let i = circleNumber; i <= 9; i++) {
+                            if (document.getElementById(`slot-${i}`).checked) {
+                                hasAvailableSlot = true;
                                 break;
                             }
                         }
-                        if (!hasHigherSlot) {
+                        if (!hasAvailableSlot) {
                             return false;
                         }
                     }
                 }
-
-                // Filtro Alcance - não filtra mais, apenas marca para dimming
-                // A lógica de dimming será aplicada no rendering dos cards
 
                 return true;
             });
@@ -942,158 +960,106 @@
         }
 
         // Calcular dano/cura com base no atributo de spellcasting
-        function calculateDamageHeal(damageHeal, spellcastingAttr, attributes) {
-            if (!damageHeal || damageHeal === '—' || damageHeal === null) {
-                return damageHeal;
-            }
-
-            const scaValue = attributes[spellcastingAttr.toLowerCase()];
-            let result = damageHeal.replace(/SCA/g, `${scaValue}(${spellcastingAttr})`);
+        function calculateDamageHeal(damageHealValue, spellcastingAttr, attrValue) {
+            if (!damageHealValue || damageHealValue === '—') return '';
             
-            // Substituir outros atributos se presentes
-            result = result.replace(/\bWIS\b/g, `${attributes.wis}(WIS)`);
-            result = result.replace(/\bCHA\b/g, `${attributes.cha}(CHA)`);
-            result = result.replace(/\bSTR\b/g, `${attributes.str}(STR)`);
-            result = result.replace(/\bDEX\b/g, `${attributes.dex}(DEX)`);
-            result = result.replace(/\bCON\b/g, `${attributes.con}(CON)`);
-            result = result.replace(/\bINT\b/g, `${attributes.int}(INT)`);
-            result = result.replace(/\bBP\b/g, `${attributes.bp}(BP)`);
-
+            // Substituir o atributo pelo valor, evitando duplicação de parênteses
+            let result = damageHealValue.replace(/\bSCA\b/g, `${attrValue}(${spellcastingAttr})`);
+            // Evitar substituir se já foi substituído
+            if (!result.includes(`${attrValue}(${spellcastingAttr})`)) {
+                result = result.replace(new RegExp(`\\b${spellcastingAttr}\\b`, 'g'), `${attrValue}(${spellcastingAttr})`);
+            }
+            
             return result;
         }
 
         // Calcular range min-max para average_number
-        function calculateAverageNumber(damageHeal, spellcastingAttr, attributes) {
-            if (!damageHeal || damageHeal === '—' || damageHeal === null) {
-                return '—';
-            }
-
-            const scaValue = attributes[spellcastingAttr.toLowerCase()];
+        function calculateMinMax(damageHealValue, spellcastingAttr, attrValue) {
+            if (!damageHealValue || damageHealValue === '—') return '';
             
-            // Procurar por padrões de dados (ex: 1d8, 2d6, etc.)
-            const dicePattern = /(\d+)d(\d+)/g;
-            let match;
+            // Extrair dados da fórmula (ex: 1d8 + WIS)
+            const diceMatch = damageHealValue.match(/(\d+)d(\d+)/);
+            const modifierMatch = damageHealValue.match(/[+\-]\s*(\d+|\w+)/g);
+            
             let min = 0;
             let max = 0;
-            let hasModifier = false;
-
-            // Encontrar todos os dados
-            while ((match = dicePattern.exec(damageHeal)) !== null) {
-                const numDice = parseInt(match[1]);
-                const diceSize = parseInt(match[2]);
-                min += numDice * 1; // Mínimo de cada dado é 1
-                max += numDice * diceSize; // Máximo de cada dado é o tamanho do dado
-                hasModifier = true;
+            
+            if (diceMatch) {
+                const numDice = parseInt(diceMatch[1]);
+                const diceSize = parseInt(diceMatch[2]);
+                min += numDice * 1; // Mínimo do dado
+                max += numDice * diceSize; // Máximo do dado
             }
-
-            // Adicionar modificadores
-            if (damageHeal.includes('SCA') || damageHeal.includes(spellcastingAttr)) {
-                min += scaValue;
-                max += scaValue;
-                hasModifier = true;
+            
+            if (modifierMatch) {
+                modifierMatch.forEach(mod => {
+                    const cleanMod = mod.replace(/\s/g, '');
+                    if (cleanMod.includes(spellcastingAttr) || cleanMod.includes('SCA')) {
+                        min += attrValue;
+                        max += attrValue;
+                    } else {
+                        const numValue = parseInt(cleanMod);
+                        if (!isNaN(numValue)) {
+                            min += numValue;
+                            max += numValue;
+                        }
+                    }
+                });
             }
-
-            // Verificar outros modificadores numéricos
-            const modifierPattern = /[+\-]\s*(\d+)/g;
-            let modMatch;
-            while ((modMatch = modifierPattern.exec(damageHeal)) !== null) {
-                const modifier = parseInt(modMatch[1]);
-                if (damageHeal.charAt(modMatch.index) === '+') {
-                    min += modifier;
-                    max += modifier;
-                } else {
-                    min -= modifier;
-                    max -= modifier;
-                }
-                hasModifier = true;
-            }
-
-            return hasModifier ? `${min}-${max}` : '—';
+            
+            return `${min}-${max}`;
         }
 
-        // Determinar a cor do card baseada na categoria principal
-        function getCardColorClass(categories) {
+        // Determinar a categoria principal para cor do card
+        function getPrimaryCategory(categories) {
             if (!categories) return '';
             
-            const categoryColorMap = {
-                'Dano': 'card-dano',
-                'Cura': 'card-cura',
-                'Aumentar HP': 'card-aumentar-hp',
-                'Debuff': 'card-debuff',
-                'Buff': 'card-buff',
-                'Defesa': 'card-defesa',
-                'Controle': 'card-controle',
-                'Remoção': 'card-remocao',
-                'Utilidade': 'card-utilidade',
-                'Suporte': 'card-suporte',
-                'Detecção': 'card-deteccao'
-            };
-
-            // Prioridade para determinar a cor (primeira categoria encontrada)
-            const priorityOrder = ['Dano', 'Cura', 'Aumentar HP', 'Debuff', 'Buff', 'Defesa', 'Controle', 'Remoção', 'Utilidade', 'Suporte', 'Detecção'];
+            const categoryOrder = ['dano', 'cura', 'aumentar hp', 'debuff', 'buff', 'defesa', 'controle', 'remoção', 'utilidade', 'suporte', 'detecção'];
             
-            for (const category of priorityOrder) {
-                if (categories.includes(category)) {
-                    return categoryColorMap[category];
+            for (const cat of categoryOrder) {
+                if (categories.toLowerCase().includes(cat)) {
+                    return cat.replace(' ', '-').replace('ção', 'cao');
                 }
             }
             
             return '';
         }
 
-        // Verificar se um item está fora do alcance selecionado
-        function isOutOfRange(item) {
-            const rangeSlider = document.getElementById('range-alcance');
-            const rangeValue = parseInt(rangeSlider.value);
+        // Obter label dinâmico para dano/cura
+        function getDamageHealLabel(categories, damageHeal) {
+            if (!damageHeal || damageHeal === '—') return '';
             
-            if (rangeValue === 8) return false; // "Todos" selecionado
+            if (!categories) return 'Dano/Cura';
             
-            const itemDistance = extractDistanceNumber(item.$distance);
-            const selectedDistance = rangeValue === 0 ? 0 :  // Pessoal
-                                   rangeValue === 1 ? 1 :  // Toque
-                                   rangeValue === 2 ? 3 :  // 3m
-                                   rangeValue === 3 ? 9 :  // 9m
-                                   rangeValue === 4 ? 18 : // 18m
-                                   rangeValue === 5 ? 36 : // 36m
-                                   rangeValue === 6 ? 300 : // 300m
-                                   999; // "—"
+            const cats = categories.toLowerCase();
+            if (cats.includes('cura') && cats.includes('dano')) {
+                return 'Dano/Cura';
+            } else if (cats.includes('cura')) {
+                return 'Cura';
+            } else if (cats.includes('dano')) {
+                return 'Dano';
+            } else if (cats.includes('buff')) {
+                return 'Buff';
+            } else if (cats.includes('debuff')) {
+                return 'Debuff';
+            }
             
-            // Se o alcance da magia é MENOR que o selecionado, está fora do alcance (deve ser esmaecida)
-            return itemDistance < selectedDistance && itemDistance !== 999;
+            return 'Dano/Cura';
         }
 
-        // Determinar o label correto baseado na categoria principal
-        function getDamageHealLabel(categories, damageHealValue) {
-            // Se não há valor de dano/cura, não mostrar label
-            if (!damageHealValue || damageHealValue === '—' || damageHealValue === null) {
-                return null;
-            }
+        // Verificar se o card deve ser esmaecido por estar fora do alcance
+        function isOutOfRange(item) {
+            const rangeSlider = document.getElementById('range-alcance');
+            const selectedRange = parseInt(rangeSlider.value);
             
-            if (!categories) return 'Efeito';
+            if (selectedRange === 8) return false; // "Todos" selecionado
             
-            // Prioridade para determinar o label
-            const categoryLabels = {
-                'Dano': 'Dano',
-                'Cura': 'Cura',
-                'Aumentar HP': 'Aumentar HP',
-                'Debuff': 'Debuff',
-                'Buff': 'Buff',
-                'Defesa': 'Defesa',
-                'Controle': 'Controle',
-                'Remoção': 'Remoção',
-                'Utilidade': 'Utilidade',
-                'Suporte': 'Suporte',
-                'Detecção': 'Detecção'
-            };
+            const itemDistance = item.$distance;
+            const itemDistanceNumber = extractDistanceNumber(itemDistance);
+            const selectedDistanceNumber = selectedRange === 7 ? 999 : (selectedRange === 0 ? 0 : (selectedRange === 1 ? 1 : parseInt(rangeValues[selectedRange].replace('m', ''))));
             
-            // Procurar pela primeira categoria que tem um label
-            for (const [category, label] of Object.entries(categoryLabels)) {
-                if (categories.includes(category)) {
-                    return label;
-                }
-            }
-            
-            return 'Efeito';
+            // Magias com alcance MENOR que o selecionado ficam esmaecidas
+            return itemDistanceNumber < selectedDistanceNumber;
         }
 
         // Atualizar resultados
@@ -1113,94 +1079,99 @@
             };
             
             const spellcastingAttr = document.getElementById('spellcasting').value;
+            const spellcastingValue = attributes[spellcastingAttr.toLowerCase()];
             
             countElement.textContent = `${filteredData.length} resultado(s) encontrado(s)`;
             
-            container.innerHTML = '';
-            
-            filteredData.forEach(item => {
-                const card = document.createElement('div');
-                const colorClass = getCardColorClass(item.$categories);
-                const outOfRangeClass = isOutOfRange(item) ? 'out-of-range' : '';
-                card.className = `result-card ${colorClass} ${outOfRangeClass}`;
-                
-                const calculatedDamageHeal = calculateDamageHeal(item.$damage_heal, spellcastingAttr, attributes);
-                const calculatedAverageNumber = calculateAverageNumber(item.$damage_heal, spellcastingAttr, attributes);
+            container.innerHTML = filteredData.map(item => {
+                const primaryCategory = getPrimaryCategory(item.$categories);
                 const damageHealLabel = getDamageHealLabel(item.$categories, item.$damage_heal);
+                const calculatedDamageHeal = calculateDamageHeal(item.$damage_heal, spellcastingAttr, spellcastingValue);
+                const calculatedMinMax = calculateMinMax(item.$damage_heal, spellcastingAttr, spellcastingValue);
+                const outOfRange = isOutOfRange(item);
                 
-                card.innerHTML = `
-                    <div class="card-title">${item.$move_name}</div>
-                    <div class="card-details">
-                        <div class="card-detail">
-                            <span><strong>Tipo:</strong></span>
-                            <span>${item.$type || '—'}</span>
+                // Primeira linha: Tipo, Círculo
+                let typeCircleLine = '';
+                if (item.$type && item.$type !== '—') {
+                    typeCircleLine = item.$type;
+                    if (item.$circle_slot && item.$circle_slot !== '—') {
+                        typeCircleLine += `, ${item.$circle_slot} Círculo`;
+                    }
+                }
+                
+                return `
+                    <div class="card result-card ${primaryCategory} ${outOfRange ? 'out-of-range' : ''}">
+                        <div class="card-header">
+                            <div class="card-title">${item.$move_name || item.name || item.$name || 'Sem Nome'}</div>
+                            ${typeCircleLine ? `<div class="card-type-circle">${typeCircleLine}</div>` : ''}
                         </div>
-                        <div class="card-detail">
-                            <span><strong>Ação:</strong></span>
-                            <span>${item.$action_or_bonus || '—'}</span>
+                        <div class="card-content">
+                            <div class="card-info">
+                                ${item.$action_or_bonus && item.$action_or_bonus !== '—' ? `
+                                <div class="card-info-item">
+                                    <span class="card-info-label">Tempo:</span>
+                                    <span class="card-info-value">${item.$action_or_bonus}</span>
+                                </div>` : ''}
+                                ${item.$distance && item.$distance !== '—' ? `
+                                <div class="card-info-item">
+                                    <span class="card-info-label">Alcance:</span>
+                                    <span class="card-info-value">${item.$distance}</span>
+                                </div>` : ''}
+                                ${item.$duration && item.$duration !== '—' ? `
+                                <div class="card-info-item">
+                                    <span class="card-info-label">Duração:</span>
+                                    <span class="card-info-value">${item.$duration}</span>
+                                </div>` : ''}
+                                ${item.$save && item.$save !== '—' ? `
+                                <div class="card-info-item">
+                                    <span class="card-info-label">Save:</span>
+                                    <span class="card-info-value">${item.$save}</span>
+                                </div>` : ''}
+                            </div>
+                            <div class="card-info">
+                                ${calculatedDamageHeal ? `
+                                <div class="card-info-item">
+                                    <span class="card-info-label">${damageHealLabel}:</span>
+                                    <span class="card-info-value">${calculatedDamageHeal}</span>
+                                </div>` : ''}
+                                ${item.$damage_type && item.$damage_type !== '—' ? `
+                                <div class="card-info-item">
+                                    <span class="card-info-label">Tipo Dano:</span>
+                                    <span class="card-info-value">${item.$damage_type}</span>
+                                </div>` : ''}
+                                ${calculatedMinMax ? `
+                                <div class="card-info-item">
+                                    <span class="card-info-label">Min-Máx:</span>
+                                    <span class="card-info-value">${calculatedMinMax}</span>
+                                </div>` : ''}
+                                ${item.$categories ? `
+                                <div class="card-info-item">
+                                    <span class="card-info-label">Categorias:</span>
+                                    <span class="card-info-value">${item.$categories}</span>
+                                </div>` : ''}
+                            </div>
                         </div>
-                        <div class="card-detail">
-                            <span><strong>Círculo:</strong></span>
-                            <span>${item.$circle_slot || '—'}</span>
+                        <div class="card-tags">
+                            ${item.$is_prepared ? '<span class="card-tag prepared">Prepared</span>' : ''}
+                            ${item.$concentration ? '<span class="card-tag concentration">Concentração</span>' : ''}
                         </div>
-                        <div class="card-detail">
-                            <span><strong>Alcance:</strong></span>
-                            <span>${item.$distance || '—'}</span>
-                        </div>
-                        <div class="card-detail">
-                            <span><strong>Duração:</strong></span>
-                            <span>${item.$duration || '—'}</span>
-                        </div>
-                        <div class="card-detail">
-                            <span><strong>Save:</strong></span>
-                            <span>${item.$save || '—'}</span>
-                        </div>
-                        ${damageHealLabel ? `<div class="card-detail">
-                            <span><strong>${damageHealLabel}:</strong></span>
-                            <span>${calculatedDamageHeal || '—'}</span>
-                        </div>` : ''}
-                        <div class="card-detail">
-                            <span><strong>Tipo Dano:</strong></span>
-                            <span>${item.$damage_type || '—'}</span>
-                        </div>
-                        <div class="card-detail">
-                            <span><strong>Min-Máx:</strong></span>
-                            <span>${calculatedAverageNumber}</span>
-                        </div>
-                        <div class="card-detail">
-                            <span><strong>Categorias:</strong></span>
-                            <span>${item.$categories || '—'}</span>
-                        </div>
+                        ${item.$description ? `<div class="card-description">${item.$description}</div>` : ''}
                     </div>
-                    <div style="margin-top: 10px;">
-                        ${item.$is_prepared ? '<span class="tag prepared-tag">Prepared</span>' : ''}
-                        ${item.$concentration === '✅' ? '<span class="tag concentration-tag">Concentração</span>' : ''}
-                        ${item.$ritual && item.$ritual !== 'Não' && item.$ritual !== 'NÃO' ? '<span class="tag ritual-tag">Ritual</span>' : ''}
-                    </div>
-                    ${item.$description ? `<div class="card-description">${item.$description}</div>` : ''}
                 `;
-                
-                container.appendChild(card);
-            });
+            }).join('');
         }
 
-        // Popular lista de magias
+        // Popular lista de magias para preparação
         function populateSpellList() {
             const spellList = document.getElementById('spell-list');
-            spellList.innerHTML = '';
             
-            ddData.forEach((item, index) => {
-                const spellItem = document.createElement('div');
-                spellItem.className = 'spell-item';
-                
-                spellItem.innerHTML = `
+            spellList.innerHTML = ddData.map((item, index) => `
+                <div class="spell-item">
                     <input type="checkbox" id="spell-${index}" ${item.$is_prepared ? 'checked' : ''} 
                            onchange="toggleSpellPrepared(${index}, this.checked)">
-                    <label for="spell-${index}">${item.$move_name}</label>
-                `;
-                
-                spellList.appendChild(spellItem);
-            });
+                    <label for="spell-${index}">${item.$move_name || item.name || item.$name || 'Sem Nome'}</label>
+                </div>
+            `).join('');
         }
 
         // Alternar status de preparado de uma magia
@@ -1228,45 +1199,14 @@
             document.getElementById('range-alcance').value = 8;
             updateRangeValue();
             
-            // Resetar dados filtrados
-            filteredData = [...ddData];
-            updateResults();
-        }
-
-        // Verificar se todos os filtros estão limpos
-        function areAllFiltersCleared() {
-            // Verificar checkboxes (exceto spell slots e spell preparation)
-            const checkboxes = document.querySelectorAll('input[type="checkbox"]:not([id^="spell-"]):not([id^="slot-"])');
-            const anyChecked = Array.from(checkboxes).some(cb => cb.checked);
-            
-            // Verificar se todos os spell slots estão marcados
-            let allSlotsChecked = true;
-            for (let i = 1; i <= 9; i++) {
-                if (!document.getElementById(`slot-${i}`).checked) {
-                    allSlotsChecked = false;
-                    break;
-                }
-            }
-            
-            // Verificar dropdowns
-            const combateFilter = document.getElementById('filter-combate-exploracacao').value;
-            const saveFilter = document.getElementById('filter-save').value;
-            
-            // Verificar range
-            const rangeAlcance = parseInt(document.getElementById('range-alcance').value);
-            
-            return !anyChecked && allSlotsChecked && !combateFilter && !saveFilter && rangeAlcance === 8;
+            // Reaplicar filtros
+            applyFilters();
         }
 
         // Inicializar quando a página carregar
         document.addEventListener('DOMContentLoaded', function() {
             loadData();
             updateRangeValue();
-            
-            // Event listeners para os espaços disponíveis
-            for (let i = 1; i <= 9; i++) {
-                document.getElementById(`slot-${i}`).addEventListener('change', updateResults);
-            }
         });
     </script>
 </body>
