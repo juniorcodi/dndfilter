@@ -151,7 +151,7 @@
     "$is_prepared":false,
     "$action_or_bonus":"Ação",
     "$limited_uses":"—",
-    "$circle_slot":"—",
+    "$circle_slot":"2º",
     "$concentration":"❌",
     "$distance":"9 m, 3 aliados",
     "$requirement":"Alvos voluntários",
@@ -227,7 +227,7 @@
     "$damage_type":"—",
     "$average_number":"—",
     "$combat_or_exploration":"Combate",
-    "$description":null,
+    "$description": "Como uma ação Usar Magia, você mostra seu Símbolo Sagrado e repreende criaturasMortas-Vivas. Cada Morto-Vivo à sua escolhaa até 9 metros de você deve realizar umasalvaguarda de Sabedoria. Se a criaturafalhar, ela está com as condições Amedrontado e Incapacitado por 1 minuto. Pela duração da canalização, ela tenta semover o mais longe possível de você nosturnos dela. Este efeito se encerra na criaturase ela sofrer algum dano, se você está com a condição Incapacitado ou se você morrer.",
     "$type":"Subclasse (Ordem)"
   },
   {
@@ -697,7 +697,7 @@
     "$is_prepared":true,
     "$action_or_bonus":"Ação",
     "$limited_uses":"—",
-    "$circle_slot":"—",
+    "$circle_slot":"2º",
     "$concentration":"✅",
     "$distance":"9 m, 3 inimigos",
     "$requirement":"Criaturas à vista",
