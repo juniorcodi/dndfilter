@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Filtro de Moves D&D Clérigo</title>
+    <title>D&D Filtro de Magias e Habilidades</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nova+Flat&display=swap" rel="stylesheet">
@@ -473,7 +473,7 @@
     <div class="container">
         <div class="header">
             <h1>🎲 D&D Filtro de Magias e Habilidades</h1>
-            <p>Sistema filtragem para magias de clérigo</p>
+            <p>Sistema avançado de filtragem para suas aventuras</p>
         </div>
 
         <div class="filters-section">
@@ -875,7 +875,7 @@
 
                 // Filtro Sem Concentração
                 if (document.getElementById('filter-sem-concentracao').checked) {
-                    if (item.$concentration === true) {
+                    if (item.$concentration === '✅') {
                         return false;
                     }
                 }
@@ -1153,7 +1153,7 @@
                         </div>
                         <div class="card-tags">
                             ${item.$is_prepared ? '<span class="card-tag prepared">Prepared</span>' : ''}
-                            ${item.$concentration ? '<span class="card-tag concentration">Concentração</span>' : ''}
+                            ${item.$concentration === '✅' ? '<span class="card-tag concentration">Concentração</span>' : ''}
                         </div>
                         ${item.$description ? `<div class="card-description">${item.$description}</div>` : ''}
                     </div>
